@@ -14,35 +14,39 @@ const FAVORITE_BOOKS: {
     author: string;
     url: string;
     fallbackCoverId: number;
+    pinnedCover?: string;
 }[] = [
     {
         title: 'The God of Small Things',
         author: 'Arundhati Roy',
-        url: 'https://www.goodreads.com/search?q=The+God+of+Small+Things+Arundhati+Roy',
+        url: 'https://www.goodreads.com/book/show/9777',
         fallbackCoverId: 10513792
     },
     {
         title: 'The Catcher in the Rye',
         author: 'J.D. Salinger',
-        url: 'https://www.goodreads.com/search?q=The+Catcher+in+the+Rye+Salinger',
+        url: 'https://www.goodreads.com/book/show/5107',
         fallbackCoverId: 9273490
     },
     {
         title: 'Mother Mary Comes to Me',
         author: 'Arundhati Roy',
-        url: 'https://www.goodreads.com/search?q=Mother+Mary+Comes+to+Me+Arundhati+Roy',
+        url: 'https://www.goodreads.com/book/show/224004055',
         fallbackCoverId: 14981460
     },
     {
         title: 'The Great Gatsby',
         author: 'F. Scott Fitzgerald',
-        url: 'https://www.goodreads.com/search?q=The+Great+Gatsby+Fitzgerald',
-        fallbackCoverId: 10590366
+        url: 'https://www.goodreads.com/book/show/4671',
+        fallbackCoverId: 10590366,
+        // Classic 1925 blue Francis Cugat cover
+        pinnedCover:
+            'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/The_Great_Gatsby_Cover_1925_Retouched.jpg/330px-The_Great_Gatsby_Cover_1925_Retouched.jpg'
     },
     {
         title: 'English, August',
         author: 'Upamanyu Chatterjee',
-        url: 'https://www.goodreads.com/search?q=English+August+Upamanyu+Chatterjee',
+        url: 'https://www.goodreads.com/book/show/1223743',
         fallbackCoverId: 859199
     }
 ];
@@ -88,6 +92,7 @@ export async function getBooksWithCovers(): Promise<BookCardItem[]> {
                 for (const item of items) {
                     const title = extractTag(item, 'title');
                     const author = extractTag(item, 'author_name');
+                    const bookId = extractTag(item, 'book_id');
                     const link = extractTag(item, 'link');
                     const cover =
                         extractTag(item, 'book_medium_image_url') || extractTag(item, 'book_image_url');
@@ -96,7 +101,7 @@ export async function getBooksWithCovers(): Promise<BookCardItem[]> {
                     parsed.push({
                         title,
                         author,
-                        url: link || `https://www.goodreads.com/search?q=${encodeURIComponent(title)}`,
+                        url: bookId ? `https://www.goodreads.com/book/show/${bookId}` : link,
                         cover
                     });
                     if (parsed.length >= 5) break;
@@ -114,7 +119,7 @@ export async function getBooksWithCovers(): Promise<BookCardItem[]> {
             title: book.title,
             author: book.author,
             url: book.url,
-            cover: await fetchOpenLibraryCover(book.title, book.author, book.fallbackCoverId)
+            cover: book.pinnedCover ?? (await fetchOpenLibraryCover(book.title, book.author, book.fallbackCoverId))
         }))
     );
 }

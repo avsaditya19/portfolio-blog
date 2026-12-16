@@ -191,6 +191,7 @@ const [{ favorites, favRecents }, bands, bookCovers] = await Promise.all([
                             src={book.cover}
                             alt={`${book.title} by ${book.author}`}
                             loading="lazy"
+                            referrerpolicy="no-referrer"
                             class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                     </div>
