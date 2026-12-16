@@ -20,6 +20,7 @@ Bands always in rotation ([Spotify Profile](https://open.spotify.com/user/31b23t
 - **Linkin Park**
 - **Guns N' Roses**
 - **Oasis**
+- **Mazzy Star**
 
 ## Movies
 

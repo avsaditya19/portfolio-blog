@@ -35,6 +35,12 @@ const FAVORITE_BANDS: { name: string; genre: string; url: string; fallbackImage:
         genre: 'Britpop / Rock',
         url: 'https://open.spotify.com/artist/2DaxqgrOhkeH0fpeiQq2f4',
         fallbackImage: 'https://image-cdn-ak.spotifycdn.com/image/ab6761610000517423a08396d484aa0e81d73527'
+    },
+    {
+        name: 'Mazzy Star',
+        genre: 'Dream Pop / Alt Rock',
+        url: 'https://open.spotify.com/artist/37w38cCSGgKLdayTRjna4W',
+        fallbackImage: 'https://image-cdn-ak.spotifycdn.com/image/ab676161000051740d2c80ce808454e642e849e6'
     }
 ];
 

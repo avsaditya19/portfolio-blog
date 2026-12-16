@@ -181,7 +181,7 @@ const [{ favorites, favRecents }, bands, bookCovers] = await Promise.all([
                 Spotify Profile &#8599;
             </a>
         </div>
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
             {bands.map((band) => (
                 <a
                     href={band.url}
