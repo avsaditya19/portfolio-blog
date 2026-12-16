@@ -1,15 +1,21 @@
 ---
-import { bands, books, interests, profiles, PROFILE_URLS } from '../data/interests';
-import { getLetterboxdFilms } from '../utils/letterboxd';
+import { interests, profiles, PROFILE_URLS } from '../data/interests';
+import { getBooksWithCovers } from '../utils/goodreads';
+import { getLetterboxdSections } from '../utils/letterboxd';
+import { getSpotifyData } from '../utils/spotify';
 
-const films = await getLetterboxdFilms(4);
+const [{ favorites, favRecents }, { bands, playlists }, bookCovers] = await Promise.all([
+    getLetterboxdSections(),
+    getSpotifyData(),
+    getBooksWithCovers()
+]);
 ---
 
 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-    <!-- Movies Widget (Letterboxd RSS) -->
+    <!-- Movies Widget (Letterboxd: 4 Favorites + Fav Recents) -->
     <section
         class="border-main bg-muted/40 rounded-xl border p-5 md:col-span-2"
-        aria-label="Recent films on Letterboxd"
+        aria-label="Movies on Letterboxd"
     >
         <div class="border-main mb-4 flex items-baseline justify-between border-b pb-2.5">
             <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
@@ -24,130 +30,230 @@ const films = await getLetterboxdFilms(4);
                 @adityashesha &#8599;
             </a>
         </div>
+
+        <div class="space-y-5">
+            <div>
+                <div class="text-muted mb-2.5 font-mono text-[11px] uppercase tracking-wider">4 Favorites</div>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {favorites.map((film) => (
+                        <a
+                            href={film.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
+                        >
+                            <div class="bg-muted aspect-[2/3] w-full overflow-hidden">
+                                {film.poster ? (
+                                    <img
+                                        src={film.poster}
+                                        alt={`${film.title} (${film.year})`}
+                                        loading="lazy"
+                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                    />
+                                ) : (
+                                    <div class="text-muted flex h-full w-full items-center justify-center p-3 text-center font-mono text-xs">
+                                        {film.title}
+                                    </div>
+                                )}
+                            </div>
+                            <div class="flex flex-1 flex-col justify-between p-2.5">
+                                <div class="text-main group-hover:text-accent line-clamp-2 text-xs leading-snug font-medium transition-colors">
+                                    {film.title}
+                                </div>
+                                <div class="mt-1.5 flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span class="text-muted">{film.year}</span>
+                                    {film.rating && <span class="text-accent">{film.rating}</span>}
+                                </div>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <div class="text-muted mb-2.5 font-mono text-[11px] uppercase tracking-wider">Fav Recents</div>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {favRecents.map((film) => (
+                        <a
+                            href={film.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
+                        >
+                            <div class="bg-muted aspect-[2/3] w-full overflow-hidden">
+                                {film.poster ? (
+                                    <img
+                                        src={film.poster}
+                                        alt={`${film.title} (${film.year})`}
+                                        loading="lazy"
+                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                    />
+                                ) : (
+                                    <div class="text-muted flex h-full w-full items-center justify-center p-3 text-center font-mono text-xs">
+                                        {film.title}
+                                    </div>
+                                )}
+                            </div>
+                            <div class="flex flex-1 flex-col justify-between p-2.5">
+                                <div class="text-main group-hover:text-accent line-clamp-2 text-xs leading-snug font-medium transition-colors">
+                                    {film.title}
+                                </div>
+                                <div class="mt-1.5 flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span class="text-muted">{film.year}</span>
+                                    {film.rating && <span class="text-accent">{film.rating}</span>}
+                                </div>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Widget (Spotify Profile Import + Artwork) -->
+    <section
+        class="border-main bg-muted/40 rounded-xl border p-5 md:col-span-2"
+        aria-label="Music on Spotify"
+    >
+        <div class="border-main mb-4 flex items-baseline justify-between border-b pb-2.5">
+            <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
+                Music · Spotify
+            </h2>
+            <a
+                href={PROFILE_URLS.spotify}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-muted hover:text-accent font-mono text-xs transition-colors"
+            >
+                Spotify Profile &#8599;
+            </a>
+        </div>
+
+        <div class="space-y-5">
+            <div>
+                <div class="text-muted mb-2.5 font-mono text-[11px] uppercase tracking-wider">Favorite Bands</div>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {bands.map((band) => (
+                        <a
+                            href={band.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
+                        >
+                            <div class="bg-muted aspect-square w-full overflow-hidden">
+                                {band.image ? (
+                                    <img
+                                        src={band.image}
+                                        alt={band.title}
+                                        loading="lazy"
+                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                    />
+                                ) : (
+                                    <div class="text-muted flex h-full w-full items-center justify-center p-3 text-center font-mono text-xs">
+                                        {band.title}
+                                    </div>
+                                )}
+                            </div>
+                            <div class="p-2.5">
+                                <div class="text-main group-hover:text-accent truncate text-xs font-medium transition-colors">
+                                    {band.title}
+                                </div>
+                                <div class="text-muted mt-0.5 truncate font-mono text-[11px]">{band.subtitle}</div>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <div class="text-muted mb-2.5 font-mono text-[11px] uppercase tracking-wider">Playlists from Spotify</div>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {playlists.map((playlist) => (
+                        <a
+                            href={playlist.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
+                        >
+                            <div class="bg-muted aspect-square w-full overflow-hidden">
+                                {playlist.image ? (
+                                    <img
+                                        src={playlist.image}
+                                        alt={playlist.title}
+                                        loading="lazy"
+                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                    />
+                                ) : (
+                                    <div class="text-muted flex h-full w-full items-center justify-center p-3 text-center font-mono text-xs">
+                                        {playlist.title}
+                                    </div>
+                                )}
+                            </div>
+                            <div class="p-2.5">
+                                <div class="text-main group-hover:text-accent truncate text-xs font-medium transition-colors">
+                                    {playlist.title}
+                                </div>
+                                <div class="text-muted mt-0.5 truncate font-mono text-[11px]">{playlist.subtitle}</div>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reading Widget (Goodreads + Book Covers) -->
+    <section
+        class="border-main bg-muted/40 rounded-xl border p-5 md:col-span-2"
+        aria-label="Books on Goodreads"
+    >
+        <div class="border-main mb-4 flex items-baseline justify-between border-b pb-2.5">
+            <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
+                Books · Goodreads
+            </h2>
+            <a
+                href={PROFILE_URLS.goodreads}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-muted hover:text-accent font-mono text-xs transition-colors"
+            >
+                Goodreads Profile &#8599;
+            </a>
+        </div>
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {films.map((film) => (
+            {bookCovers.map((book) => (
                 <a
-                    href={film.link}
+                    href={book.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
                 >
                     <div class="bg-muted aspect-[2/3] w-full overflow-hidden">
-                        {film.poster ? (
-                            <img
-                                src={film.poster}
-                                alt={`${film.title} (${film.year})`}
-                                loading="lazy"
-                                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                            />
-                        ) : (
-                            <div class="text-muted flex h-full w-full items-center justify-center p-3 text-center font-mono text-xs">
-                                {film.title}
-                            </div>
-                        )}
+                        <img
+                            src={book.cover}
+                            alt={`${book.title} by ${book.author}`}
+                            loading="lazy"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
                     </div>
                     <div class="flex flex-1 flex-col justify-between p-2.5">
-                        <div class="text-main group-hover:text-accent line-clamp-2 text-xs leading-snug font-medium transition-colors">
-                            {film.title}
+                        <div>
+                            <div class="text-main group-hover:text-accent line-clamp-2 text-xs leading-snug font-medium transition-colors">
+                                {book.title}
+                            </div>
+                            <div class="text-muted mt-0.5 truncate font-mono text-[11px]">{book.author}</div>
                         </div>
-                        <div class="mt-1.5 flex items-center justify-between gap-2 font-mono text-[11px]">
-                            <span class="text-muted">{film.year}</span>
-                            {film.rating && <span class="text-accent">{film.rating}</span>}
-                        </div>
+                        <span
+                            class:list={[
+                                'mt-1.5 font-mono text-[11px]',
+                                book.status === 'Reading' ? 'text-accent' : 'text-muted'
+                            ]}
+                        >
+                            {book.status}
+                        </span>
                     </div>
                 </a>
             ))}
-        </div>
-    </section>
-
-    <!-- Music Widget (Spotify) -->
-    <section
-        class="border-main bg-muted/40 flex flex-col justify-between rounded-xl border p-5"
-        aria-label="Favorite bands on Spotify"
-    >
-        <div>
-            <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
-                <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
-                    Music · Spotify
-                </h2>
-                <a
-                    href={PROFILE_URLS.spotify}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-muted hover:text-accent font-mono text-xs transition-colors"
-                >
-                    Profile &#8599;
-                </a>
-            </div>
-            <ul class="flex flex-col gap-1">
-                {bands.map((band) => (
-                    <li class="hover:bg-main/70 -mx-2 rounded-lg transition-colors">
-                        <a
-                            href={band.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="group flex items-baseline justify-between gap-3 px-2 py-2"
-                        >
-                            <div>
-                                <div class="text-main group-hover:text-accent text-sm font-medium transition-colors">
-                                    {band.name}
-                                </div>
-                                <div class="text-muted font-mono text-[11px]">{band.note}</div>
-                            </div>
-                            <span class="text-muted shrink-0 font-mono text-[11px]">{band.genre}</span>
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    </section>
-
-    <!-- Reading Widget (Goodreads) -->
-    <section
-        class="border-main bg-muted/40 flex flex-col justify-between rounded-xl border p-5"
-        aria-label="Reading list on Goodreads"
-    >
-        <div>
-            <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
-                <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
-                    Books · Goodreads
-                </h2>
-                <a
-                    href={PROFILE_URLS.goodreads}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-muted hover:text-accent font-mono text-xs transition-colors"
-                >
-                    Profile &#8599;
-                </a>
-            </div>
-            <ul class="flex flex-col gap-1">
-                {books.map((book) => (
-                    <li class="hover:bg-main/70 -mx-2 rounded-lg transition-colors">
-                        <a
-                            href={book.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="group flex items-baseline justify-between gap-3 px-2 py-2"
-                        >
-                            <div>
-                                <div class="text-main group-hover:text-accent text-sm font-medium transition-colors">
-                                    {book.title}
-                                </div>
-                                <div class="text-muted font-mono text-[11px]">{book.author}</div>
-                            </div>
-                            <span
-                                class:list={[
-                                    'shrink-0 font-mono text-[11px]',
-                                    book.status === 'Reading' ? 'text-accent' : 'text-muted'
-                                ]}
-                            >
-                                {book.status}
-                            </span>
-                        </a>
-                    </li>
-                ))}
-            </ul>
         </div>
     </section>
 
