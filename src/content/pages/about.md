@@ -2,12 +2,12 @@
 title: About
 seo:
   title: About Aditya
-  description: Software Engineer. Guitar, music, movies, Tottenham Hotspur, culture, tech, and literature.
+  description: Software Engineer. Guitar, music, movies, Tottenham Hotspur, culture, tech and literature.
 ---
 
 ## Aditya — Software Engineer
 
-I work as a Software Engineer. I live and travel for music, movies, culture, and literature. Into guitar, music, and tech. Support **Tottenham Hotspur** in football.
+I work as a Software Engineer. I live and travel for music, movies, culture and literature. Into guitar, music and tech. Support **Tottenham Hotspur** in football.
 
 *Self-expression over anything else.*
 
