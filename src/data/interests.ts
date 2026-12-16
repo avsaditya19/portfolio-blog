@@ -18,29 +18,41 @@ export type ProfileItem = {
     url: string;
 };
 
+export const PROFILE_URLS = {
+    spotify: 'https://open.spotify.com/user/31b23tw2qrj3ch4qjkewxuutfhty',
+    letterboxd: 'https://letterboxd.com/adityashesha/',
+    goodreads: 'https://www.goodreads.com/user/show/9145100-aditya',
+    github: 'https://github.com/avsaditya19',
+    linkedin: 'https://linkedin.com/in/avsaditya',
+    twitter: 'https://twitter.com/avsaditya',
+    medium: 'https://medium.com/@avsaditya19',
+    rsvp: 'https://rsvp.aditya19.dev',
+    email: 'mailto:avsaditya19@gmail.com'
+} as const;
+
 export const bands: BandItem[] = [
     {
         name: 'Pink Floyd',
-        genre: 'Progressive / Psychedelic Rock',
-        note: 'Echoes, Time, Wish You Were Here',
+        genre: 'Prog / Psychedelic',
+        note: 'Echoes, Time',
         url: 'https://open.spotify.com/search/Pink%20Floyd'
     },
     {
         name: 'Led Zeppelin',
-        genre: 'Hard Rock / Blues Rock',
-        note: 'Kashmir, Since I’ve Been Loving You',
+        genre: 'Hard / Blues Rock',
+        note: 'Kashmir, Stairway',
         url: 'https://open.spotify.com/search/Led%20Zeppelin'
     },
     {
         name: 'Alice in Chains',
-        genre: 'Grunge / Alternative Rock',
-        note: 'Nutshell, Would?, Rooster',
+        genre: 'Grunge / Alt Rock',
+        note: 'Nutshell, Would?',
         url: 'https://open.spotify.com/search/Alice%20in%20Chains'
     },
     {
         name: 'Oasis',
         genre: 'Britpop / Rock',
-        note: 'Live Forever, Champagne Supernova',
+        note: 'Live Forever',
         url: 'https://open.spotify.com/search/Oasis'
     }
 ];
@@ -76,32 +88,47 @@ export const profiles: ProfileItem[] = [
     {
         label: 'GitHub',
         handle: '@avsaditya19',
-        url: 'https://github.com/avsaditya19'
+        url: PROFILE_URLS.github
     },
     {
         label: 'LinkedIn',
         handle: '/in/avsaditya',
-        url: 'https://linkedin.com/in/avsaditya'
+        url: PROFILE_URLS.linkedin
     },
     {
         label: 'X / Twitter',
         handle: '@avsaditya',
-        url: 'https://twitter.com/avsaditya'
+        url: PROFILE_URLS.twitter
     },
     {
         label: 'Medium',
         handle: '@avsaditya19',
-        url: 'https://medium.com/@avsaditya19'
+        url: PROFILE_URLS.medium
+    },
+    {
+        label: 'Spotify',
+        handle: 'Profile',
+        url: PROFILE_URLS.spotify
+    },
+    {
+        label: 'Letterboxd',
+        handle: '@adityashesha',
+        url: PROFILE_URLS.letterboxd
+    },
+    {
+        label: 'Goodreads',
+        handle: '9145100-aditya',
+        url: PROFILE_URLS.goodreads
     },
     {
         label: 'RSVP App',
         handle: 'rsvp.aditya19.dev',
-        url: 'https://rsvp.aditya19.dev'
+        url: PROFILE_URLS.rsvp
     },
     {
         label: 'Email',
         handle: 'avsaditya19@gmail.com',
-        url: 'mailto:avsaditya19@gmail.com'
+        url: PROFILE_URLS.email
     }
 ];
 

@@ -63,6 +63,18 @@ const siteConfig: SiteConfig = {
             href: 'https://medium.com/@avsaditya19'
         },
         {
+            text: 'Spotify',
+            href: 'https://open.spotify.com/user/31b23tw2qrj3ch4qjkewxuutfhty'
+        },
+        {
+            text: 'Letterboxd',
+            href: 'https://letterboxd.com/adityashesha/'
+        },
+        {
+            text: 'Goodreads',
+            href: 'https://www.goodreads.com/user/show/9145100-aditya'
+        },
+        {
             text: 'RSVP',
             href: 'https://rsvp.aditya19.dev'
         }
@@ -72,11 +84,11 @@ const siteConfig: SiteConfig = {
         text: "I work as a **Software Engineer**. I live and travel for music, movies, football, culture, and literature.",
         actions: [
             {
-                text: 'About & Interests',
+                text: 'About',
                 href: '/about'
             },
             {
-                text: 'Get in Touch',
+                text: 'Contact',
                 href: '/contact'
             }
         ]

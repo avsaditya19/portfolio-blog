@@ -11,16 +11,20 @@ Hi. I work as a Software Engineer. I live and travel for music, movies, football
 
 ## Music
 
-Bands always in rotation:
+Bands always in rotation ([Spotify Profile](https://open.spotify.com/user/31b23tw2qrj3ch4qjkewxuutfhty)):
 
 - **Pink Floyd** — *Echoes*, *Time*, *Wish You Were Here*
 - **Led Zeppelin** — *Kashmir*, *Since I've Been Loving You*
 - **Alice in Chains** — *Nutshell*, *Would?*, *Rooster*
 - **Oasis** — *Live Forever*, *Champagne Supernova*
 
+## Movies
+
+Log and ratings on [Letterboxd (@adityashesha)](https://letterboxd.com/adityashesha/).
+
 ## Reading
 
-Books on my shelf and favorites:
+Books on my shelf and favorites ([Goodreads Profile](https://www.goodreads.com/user/show/9145100-aditya)):
 
 - **The God of Small Things** — Arundhati Roy
 - **Norwegian Wood** — Haruki Murakami *(Reading)*

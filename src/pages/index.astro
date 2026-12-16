@@ -1,9 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
 import Hero from '../components/Hero.astro';
-import MediumPostPreview from '../components/MediumPostPreview.astro';
-import PostPreview from '../components/PostPreview.astro';
-import ProjectPreview from '../components/ProjectPreview.astro';
 import WidgetsSection from '../components/WidgetsSection.astro';
 import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -21,40 +19,101 @@ const featuredProjects = projects.filter(({ data }) => data.isFeatured);
 <BaseLayout description={siteConfig.description}>
     <Hero {...siteConfig.hero} />
 
-    {featuredProjects?.length > 0 && (
-        <section class="mb-12" aria-label="Featured projects">
-            <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
-                <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Projects</h2>
-                <a href="/projects" class="text-muted hover:text-accent font-mono text-xs transition-colors">
-                    All projects &rarr;
-                </a>
-            </div>
-            <div class="flex flex-col">
-                {featuredProjects.map((project) => (
-                    <ProjectPreview project={project} headingLevel="h3" />
-                ))}
+    <div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <!-- Projects Bento Widget -->
+        <section
+            class="border-main bg-muted/40 flex flex-col justify-between rounded-xl border p-5"
+            aria-label="Featured projects"
+        >
+            <div>
+                <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
+                    <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Projects</h2>
+                    <a href="/projects" class="text-muted hover:text-accent font-mono text-xs transition-colors">
+                        All &rarr;
+                    </a>
+                </div>
+                <div class="flex flex-col gap-1">
+                    {featuredProjects.map((project) => (
+                        <a
+                            href={`/projects/${project.id}/`}
+                            class="group hover:bg-main/70 -mx-2 block rounded-lg px-2 py-2.5 transition-colors"
+                        >
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-main group-hover:text-accent text-sm font-medium transition-colors">
+                                    {project.data.title}
+                                </h3>
+                                <span class="text-muted group-hover:text-accent shrink-0 font-mono text-xs transition-colors">
+                                    &rarr;
+                                </span>
+                            </div>
+                            {project.data.description && (
+                                <p class="text-secondary mt-1 line-clamp-2 text-xs leading-relaxed">
+                                    {project.data.description}
+                                </p>
+                            )}
+                        </a>
+                    ))}
+                </div>
             </div>
         </section>
-    )}
 
-    {(featuredPosts.length > 0 || mediumPosts.length > 0) && (
-        <section class="mb-12" aria-label="Writing">
-            <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
-                <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Writing</h2>
-                <a href="/blog" class="text-muted hover:text-accent font-mono text-xs transition-colors">
-                    All writing &rarr;
-                </a>
-            </div>
-            <div class="flex flex-col">
-                {mediumPosts.map((post) => (
-                    <MediumPostPreview post={post} headingLevel="h3" />
-                ))}
-                {featuredPosts.map((post) => (
-                    <PostPreview post={post} headingLevel="h3" />
-                ))}
+        <!-- Writing & Medium Bento Widget -->
+        <section
+            class="border-main bg-muted/40 flex flex-col justify-between rounded-xl border p-5"
+            aria-label="Writing and Medium"
+        >
+            <div>
+                <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
+                    <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Writing</h2>
+                    <a href="/blog" class="text-muted hover:text-accent font-mono text-xs transition-colors">
+                        All &rarr;
+                    </a>
+                </div>
+                <div class="flex flex-col gap-1">
+                    {mediumPosts.map((post) => (
+                        <a
+                            href={post.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group hover:bg-main/70 -mx-2 block rounded-lg px-2 py-2.5 transition-colors"
+                        >
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-main group-hover:text-accent text-sm font-medium transition-colors">
+                                    {post.title} <span class="text-muted text-xs">&#8599;</span>
+                                </h3>
+                                <span class="text-accent shrink-0 font-mono text-[11px]">Medium</span>
+                            </div>
+                            {post.excerpt && (
+                                <p class="text-secondary mt-1 line-clamp-2 text-xs leading-relaxed">
+                                    {post.excerpt}
+                                </p>
+                            )}
+                        </a>
+                    ))}
+                    {featuredPosts.map((post) => (
+                        <a
+                            href={`/blog/${post.id}/`}
+                            class="group hover:bg-main/70 -mx-2 block rounded-lg px-2 py-2.5 transition-colors"
+                        >
+                            <div class="flex items-baseline justify-between gap-3">
+                                <h3 class="text-main group-hover:text-accent text-sm font-medium transition-colors">
+                                    {post.data.title}
+                                </h3>
+                                <span class="text-muted shrink-0 font-mono text-[11px]">
+                                    <FormattedDate date={post.data.publishDate} />
+                                </span>
+                            </div>
+                            {post.data.excerpt && (
+                                <p class="text-secondary mt-1 line-clamp-2 text-xs leading-relaxed">
+                                    {post.data.excerpt}
+                                </p>
+                            )}
+                        </a>
+                    ))}
+                </div>
             </div>
         </section>
-    )}
+    </div>
 
     <WidgetsSection />
 </BaseLayout>

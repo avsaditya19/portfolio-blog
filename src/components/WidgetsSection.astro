@@ -1,94 +1,187 @@
 ---
-import { bands, books, interests } from '../data/interests';
+import { bands, books, interests, profiles, PROFILE_URLS } from '../data/interests';
+import { getLetterboxdFilms } from '../utils/letterboxd';
+
+const films = await getLetterboxdFilms(4);
 ---
 
-<!-- Reading Section -->
-<section class="mb-12" aria-label="Reading list">
-    <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
-        <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Reading</h2>
-        <a
-            href="https://goodreads.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-muted hover:text-accent font-mono text-xs transition-colors"
-        >
-            Goodreads &#8599;
-        </a>
-    </div>
-    <ul class="flex flex-col">
-        {books.map((book) => (
-            <li class="hover:bg-muted -mx-2.5 rounded-lg transition-colors">
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <!-- Movies Widget (Letterboxd RSS) -->
+    <section
+        class="border-main bg-muted/40 rounded-xl border p-5 md:col-span-2"
+        aria-label="Recent films on Letterboxd"
+    >
+        <div class="border-main mb-4 flex items-baseline justify-between border-b pb-2.5">
+            <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
+                Movies · Letterboxd
+            </h2>
+            <a
+                href={PROFILE_URLS.letterboxd}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-muted hover:text-accent font-mono text-xs transition-colors"
+            >
+                @adityashesha &#8599;
+            </a>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {films.map((film) => (
                 <a
-                    href={book.url}
+                    href={film.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="group flex items-baseline justify-between gap-4 px-2.5 py-2.5"
+                    class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
                 >
-                    <div class="text-[15px]">
-                        <span class="text-main group-hover:text-accent font-medium transition-colors">
-                            {book.title}
-                        </span>
-                        <span class="text-muted text-sm"> · {book.author}</span>
+                    <div class="bg-muted aspect-[2/3] w-full overflow-hidden">
+                        {film.poster ? (
+                            <img
+                                src={film.poster}
+                                alt={`${film.title} (${film.year})`}
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            />
+                        ) : (
+                            <div class="text-muted flex h-full w-full items-center justify-center p-3 text-center font-mono text-xs">
+                                {film.title}
+                            </div>
+                        )}
                     </div>
-                    <span
-                        class:list={[
-                            'shrink-0 font-mono text-[11px]',
-                            book.status === 'Reading' ? 'text-accent' : 'text-muted'
-                        ]}
-                    >
-                        {book.status}
-                    </span>
+                    <div class="flex flex-1 flex-col justify-between p-2.5">
+                        <div class="text-main group-hover:text-accent line-clamp-2 text-xs leading-snug font-medium transition-colors">
+                            {film.title}
+                        </div>
+                        <div class="mt-1.5 flex items-center justify-between gap-2 font-mono text-[11px]">
+                            <span class="text-muted">{film.year}</span>
+                            {film.rating && <span class="text-accent">{film.rating}</span>}
+                        </div>
+                    </div>
                 </a>
-            </li>
-        ))}
-    </ul>
-</section>
+            ))}
+        </div>
+    </section>
 
-<!-- Listening Section -->
-<section class="mb-12" aria-label="Favorite bands">
-    <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
-        <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Listening</h2>
-        <a
-            href="https://open.spotify.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-muted hover:text-accent font-mono text-xs transition-colors"
-        >
-            Spotify &#8599;
-        </a>
-    </div>
-    <ul class="grid grid-cols-1 gap-x-5 gap-y-1 sm:grid-cols-2">
-        {bands.map((band) => (
-            <li class="hover:bg-muted -mx-2.5 rounded-lg transition-colors">
+    <!-- Music Widget (Spotify) -->
+    <section
+        class="border-main bg-muted/40 flex flex-col justify-between rounded-xl border p-5"
+        aria-label="Favorite bands on Spotify"
+    >
+        <div>
+            <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
+                <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
+                    Music · Spotify
+                </h2>
                 <a
-                    href={band.url}
+                    href={PROFILE_URLS.spotify}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="group flex items-baseline justify-between gap-3 px-2.5 py-2"
+                    class="text-muted hover:text-accent font-mono text-xs transition-colors"
                 >
-                    <span class="text-main group-hover:text-accent truncate text-sm font-medium transition-colors">
-                        {band.name}
-                    </span>
-                    <span class="text-muted max-w-[52%] truncate font-mono text-[11px]">
-                        {band.genre}
-                    </span>
+                    Profile &#8599;
                 </a>
-            </li>
-        ))}
-    </ul>
-</section>
+            </div>
+            <ul class="flex flex-col gap-1">
+                {bands.map((band) => (
+                    <li class="hover:bg-main/70 -mx-2 rounded-lg transition-colors">
+                        <a
+                            href={band.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group flex items-baseline justify-between gap-3 px-2 py-2"
+                        >
+                            <div>
+                                <div class="text-main group-hover:text-accent text-sm font-medium transition-colors">
+                                    {band.name}
+                                </div>
+                                <div class="text-muted font-mono text-[11px]">{band.note}</div>
+                            </div>
+                            <span class="text-muted shrink-0 font-mono text-[11px]">{band.genre}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
 
-<!-- Interests Tag Strip -->
-<section class="mb-12" aria-label="Interests">
-    <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
-        <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Outside Code</h2>
-        <span class="text-muted font-mono text-xs">Living &amp; traveling for</span>
-    </div>
-    <div class="flex flex-wrap gap-2 pt-1">
-        {interests.map((item) => (
-            <span class="border-main bg-muted text-secondary rounded-md border px-3 py-1 font-mono text-xs">
-                {item}
-            </span>
-        ))}
-    </div>
-</section>
+    <!-- Reading Widget (Goodreads) -->
+    <section
+        class="border-main bg-muted/40 flex flex-col justify-between rounded-xl border p-5"
+        aria-label="Reading list on Goodreads"
+    >
+        <div>
+            <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
+                <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
+                    Books · Goodreads
+                </h2>
+                <a
+                    href={PROFILE_URLS.goodreads}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-muted hover:text-accent font-mono text-xs transition-colors"
+                >
+                    Profile &#8599;
+                </a>
+            </div>
+            <ul class="flex flex-col gap-1">
+                {books.map((book) => (
+                    <li class="hover:bg-main/70 -mx-2 rounded-lg transition-colors">
+                        <a
+                            href={book.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group flex items-baseline justify-between gap-3 px-2 py-2"
+                        >
+                            <div>
+                                <div class="text-main group-hover:text-accent text-sm font-medium transition-colors">
+                                    {book.title}
+                                </div>
+                                <div class="text-muted font-mono text-[11px]">{book.author}</div>
+                            </div>
+                            <span
+                                class:list={[
+                                    'shrink-0 font-mono text-[11px]',
+                                    book.status === 'Reading' ? 'text-accent' : 'text-muted'
+                                ]}
+                            >
+                                {book.status}
+                            </span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <!-- Elsewhere / Social Links Widget -->
+    <section
+        class="border-main bg-muted/40 rounded-xl border p-5 md:col-span-2"
+        aria-label="Social profiles and links"
+    >
+        <div class="border-main mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b pb-2.5">
+            <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
+                Elsewhere · Profiles
+            </h2>
+            <div class="flex flex-wrap gap-1.5">
+                {interests.map((item) => (
+                    <span class="border-main bg-main/60 text-secondary rounded border px-2 py-0.5 font-mono text-[10px]">
+                        {item}
+                    </span>
+                ))}
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {profiles.map((profile) => (
+                <a
+                    href={profile.url}
+                    target={profile.url.startsWith('mailto:') ? undefined : '_blank'}
+                    rel={profile.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                    class="border-main bg-main/50 hover:border-accent hover:bg-main group flex flex-col rounded-lg border px-3 py-2.5 transition-colors"
+                >
+                    <span class="text-main group-hover:text-accent text-xs font-medium transition-colors">
+                        {profile.label}
+                    </span>
+                    <span class="text-muted mt-0.5 truncate font-mono text-[11px]">{profile.handle}</span>
+                </a>
+            ))}
+        </div>
+    </section>
+</div>
