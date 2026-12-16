@@ -30,6 +30,7 @@ Favorites and ratings on [Letterboxd (@adityashesha)](https://letterboxd.com/adi
 - **Grave of the Fireflies** *(1988)*
 - **Before Sunrise** *(1995)*
 - **Into the Wild** *(2007)*
+- **Trainspotting** *(1996)*
 
 ## Reading
 

@@ -50,15 +50,22 @@ const FAVORITE_MOVIES: {
         year: '2007',
         link: 'https://letterboxd.com/film/into-the-wild/',
         poster: '/posters/into-the-wild.png'
+    },
+    {
+        title: 'Trainspotting',
+        year: '1996',
+        link: 'https://letterboxd.com/film/trainspotting/',
+        poster: '/posters/trainspotting.jpg'
     }
 ];
 
 const LOCAL_RECENT_POSTERS: Record<string, string> = {
     'amélie': '/posters/amelie.jpg',
     'obsession': '/posters/obsession.jpg',
-    'trainspotting': '/posters/trainspotting.jpg',
     'longlegs': '/posters/longlegs.jpg',
-    'sinners': '/posters/sinners.jpg'
+    'sinners': '/posters/sinners.jpg',
+    'frankenstein': '/posters/frankenstein.jpg',
+    'winter in sokcho': '/posters/winter-in-sokcho.jpg'
 };
 
 function stripCdata(value: string): string {
@@ -241,7 +248,7 @@ export async function getLetterboxdSections(): Promise<{
             seenTitles.add(key);
             return true;
         })
-        .slice(0, 5);
+        .slice(0, 6);
 
     return {
         favorites,
