@@ -4,7 +4,8 @@ const siteConfig: SiteConfig = {
     website: 'https://aditya19.dev',
     title: 'Aditya',
     subtitle: 'Software Engineer',
-    description: 'Hi. I work as a Software Engineer. I live and travel for music, movies, football, culture, literature.',
+    description:
+        'I work as a Software Engineer. I live and travel for music, movies, culture, and literature. Into guitar, music, and tech. Support Tottenham Hotspur in football. Self-expression over anything else.',
     image: {
         src: '/dante-preview.jpg',
         alt: 'Aditya — Software Engineer & Personal Blog'
@@ -73,7 +74,7 @@ const siteConfig: SiteConfig = {
     ],
     hero: {
         title: "Hi, I'm Aditya.",
-        text: "I work as a **Software Engineer**. I live and travel for music, movies, football, culture, and literature.",
+        text: "I work as a **Software Engineer**. I live and travel for music, movies, culture, and literature. Into guitar, music, and tech. Support **Tottenham Hotspur** in football.\n\n*Self-expression over anything else.*",
         actions: [
             {
                 text: 'Contact',

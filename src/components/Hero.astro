@@ -25,7 +25,7 @@ const heroLinks = [
         )}
         {text && (
             <div
-                class="text-secondary mb-5 max-w-[60ch] text-[15px] leading-relaxed [&>p]:m-0"
+                class="text-secondary mb-5 max-w-[60ch] space-y-2.5 text-[15px] leading-relaxed [&>p]:m-0 [&>p>em]:text-main"
                 set:html={marked.parse(text)}
             />
         )}

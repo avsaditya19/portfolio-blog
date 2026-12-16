@@ -10,4 +10,4 @@ export const PROFILE_URLS = {
     email: 'mailto:avsaditya19@gmail.com'
 } as const;
 
-export const interests: string[] = ['Music', 'Movies', 'Football', 'Culture', 'Literature'];
+export const interests: string[] = ['Music', 'Guitar', 'Movies', 'Tottenham Hotspur', 'Culture', 'Literature', 'Tech'];
