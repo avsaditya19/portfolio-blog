@@ -49,6 +49,19 @@ Books on my shelf ([Goodreads Profile](https://www.goodreads.com/user/show/91451
 - **Fort Kochi** — Love the Biennale. Experienced a taste of my ideal life here on a solo trip just after Covid — film screenings, art galleries, music, performances and people from all over with interesting stories. Also met Arundhati Roy.
 - **Bangalore** — Despite all its flaws, I'll always be grateful for it. Found and lost friends and lovers, discovered cultural venues and event spaces that adopted me, went to my first gigs and stumbled upon quiet corners, peaceful parks and old bookstores amidst all the hustle.
 
+## Favorite Live Concerts
+
+1. **Rock en Seine, Paris (2026)** — The Black Keys, Franz Ferdinand, Lorde, Deftones, Nick Cave & The Bad Seeds and Wet Leg
+2. **Linkin Park (Bangalore, 2026) & Lollapalooza (Mumbai, 2026)** — with Yungblud
+3. **Slash (Bangalore, 2015) & Guns N' Roses (Mumbai, 2025 · Bangalore, 2026)**
+4. **Opeth (Bangalore, 2026) & NH7 Weekender (2019)** — with Kodaline
+5. **Bandland (2023)** — Deep Purple, Goo Goo Dolls, Parikrama and Amyl and the Sniffers
+6. **Lollapalooza (Mumbai, 2025)** — Green Day, Glass Animals and Cory Wong
+7. **Bandland (2024)** — Avenged Sevenfold and Extreme
+8. **Mahindra Independence Rock Dirty 30 (Mumbai, 2024)** — Bloodywood, Girish and The Chronicles, Indus Creed, Motherjane, Skrat, Swarathma, Bhayanak Maut and Parvaaz
+9. **Def Leppard (Shillong, 2026)**
+10. **Steven Wilson (2025)**
+
 ## Connect
 
 Find me on [GitHub](https://github.com/avsaditya19), [LinkedIn](https://linkedin.com/in/avsaditya), [X/Twitter](https://twitter.com/avsaditya), or [Medium](https://medium.com/@avsaditya19), check out [rsvp.aditya19.dev](https://rsvp.aditya19.dev), or [get in touch](/contact).

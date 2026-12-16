@@ -15,6 +15,11 @@ export type CityItem = {
     note: string;
 };
 
+export type ConcertItem = {
+    event: string;
+    lineup?: string;
+};
+
 export const cities: CityItem[] = [
     {
         name: 'Paris',
@@ -35,6 +40,46 @@ export const cities: CityItem[] = [
     {
         name: 'Bangalore',
         note: "Despite all its flaws, I'll always be grateful for it. Found and lost friends and lovers, discovered cultural venues and event spaces that adopted me, went to my first gigs and stumbled upon quiet corners, peaceful parks and old bookstores amidst all the hustle."
+    }
+];
+
+export const concerts: ConcertItem[] = [
+    {
+        event: 'Rock en Seine, Paris (2026)',
+        lineup: 'The Black Keys, Franz Ferdinand, Lorde, Deftones, Nick Cave & The Bad Seeds and Wet Leg'
+    },
+    {
+        event: 'Linkin Park (Bangalore, 2026) & Lollapalooza (Mumbai, 2026)',
+        lineup: 'with Yungblud'
+    },
+    {
+        event: "Slash (Bangalore, 2015) & Guns N' Roses (Mumbai, 2025 · Bangalore, 2026)"
+    },
+    {
+        event: 'Opeth (Bangalore, 2026) & NH7 Weekender (2019)',
+        lineup: 'with Kodaline'
+    },
+    {
+        event: 'Bandland (2023)',
+        lineup: 'Deep Purple, Goo Goo Dolls, Parikrama and Amyl and the Sniffers'
+    },
+    {
+        event: 'Lollapalooza (Mumbai, 2025)',
+        lineup: 'Green Day, Glass Animals and Cory Wong'
+    },
+    {
+        event: 'Bandland (2024)',
+        lineup: 'Avenged Sevenfold and Extreme'
+    },
+    {
+        event: 'Mahindra Independence Rock Dirty 30 (Mumbai, 2024)',
+        lineup: 'Bloodywood, Girish and The Chronicles, Indus Creed, Motherjane, Skrat, Swarathma, Bhayanak Maut and Parvaaz'
+    },
+    {
+        event: 'Def Leppard (Shillong, 2026)'
+    },
+    {
+        event: 'Steven Wilson (2025)'
     }
 ];
 

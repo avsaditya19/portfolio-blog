@@ -1,5 +1,5 @@
 ---
-import { cities, PROFILE_URLS } from '../data/interests';
+import { cities, concerts, PROFILE_URLS } from '../data/interests';
 import { getBooksWithCovers } from '../utils/goodreads';
 import { getLetterboxdSections } from '../utils/letterboxd';
 import { getFavoriteBands } from '../utils/spotify';
@@ -230,5 +230,34 @@ const [{ favorites, favRecents }, bands, bookCovers] = await Promise.all([
                 </li>
             ))}
         </ul>
+    </section>
+
+    <!-- Live Concerts Favorites List Widget -->
+    <section
+        class="border-main bg-muted/45 rounded-xl border p-5 transition-colors hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border-main))]"
+        aria-label="Favorite live concerts"
+    >
+        <div class="border-main mb-4 flex items-baseline justify-between border-b pb-2.5">
+            <h2 class="text-muted inline-flex items-center gap-2 font-mono text-xs font-medium tracking-widest uppercase">
+                <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent);" aria-hidden="true"></span>
+                Live Concerts
+            </h2>
+            <span class="text-muted font-mono text-[11px]">Top 10</span>
+        </div>
+        <ol class="divide-main/60 divide-y">
+            {concerts.map((item, idx) => (
+                <li class="flex items-baseline gap-3.5 py-2.5 first:pt-0 last:pb-0">
+                    <span class="text-accent shrink-0 font-mono text-xs font-medium">
+                        {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <div class="min-w-0">
+                        <div class="text-main text-sm font-medium">{item.event}</div>
+                        {item.lineup && (
+                            <div class="text-secondary mt-0.5 text-xs leading-relaxed">{item.lineup}</div>
+                        )}
+                    </div>
+                </li>
+            ))}
+        </ol>
     </section>
 </div>
