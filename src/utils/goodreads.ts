@@ -9,45 +9,36 @@ export type BookCardItem = {
 // to automatically sync live Goodreads shelves & covers at build time.
 const GOODREADS_RSS_URL = import.meta.env.GOODREADS_RSS_URL || '';
 
-const FAVORITE_BOOKS: {
-    title: string;
-    author: string;
-    url: string;
-    fallbackCoverId: number;
-    pinnedCover?: string;
-}[] = [
+const FAVORITE_BOOKS: BookCardItem[] = [
     {
         title: 'The God of Small Things',
         author: 'Arundhati Roy',
         url: 'https://www.goodreads.com/book/show/9777',
-        fallbackCoverId: 10513792
+        cover: '/covers/the-god-of-small-things.jpg'
     },
     {
         title: 'The Catcher in the Rye',
         author: 'J.D. Salinger',
         url: 'https://www.goodreads.com/book/show/5107',
-        fallbackCoverId: 9273490
+        cover: '/covers/the-catcher-in-the-rye.jpg'
     },
     {
         title: 'Mother Mary Comes to Me',
         author: 'Arundhati Roy',
         url: 'https://www.goodreads.com/book/show/224004055',
-        fallbackCoverId: 14981460
+        cover: '/covers/mother-mary-comes-to-me.jpg'
     },
     {
         title: 'The Great Gatsby',
         author: 'F. Scott Fitzgerald',
         url: 'https://www.goodreads.com/book/show/4671',
-        fallbackCoverId: 10590366,
-        // Classic 1925 blue Francis Cugat cover
-        pinnedCover:
-            'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/The_Great_Gatsby_Cover_1925_Retouched.jpg/330px-The_Great_Gatsby_Cover_1925_Retouched.jpg'
+        cover: '/covers/the-great-gatsby.jpg'
     },
     {
         title: 'English, August',
         author: 'Upamanyu Chatterjee',
         url: 'https://www.goodreads.com/book/show/1223743',
-        fallbackCoverId: 859199
+        cover: '/covers/english-august.jpg'
     }
 ];
 
@@ -59,25 +50,6 @@ function extractTag(block: string, tagName: string): string {
     const regex = new RegExp(`<${tagName}[^>]*>([\\s\\S]*?)</${tagName}>`, 'i');
     const match = block.match(regex);
     return match ? stripCdata(match[1]) : '';
-}
-
-async function fetchOpenLibraryCover(title: string, author: string, fallbackId: number): Promise<string> {
-    try {
-        const q = encodeURIComponent(`${title} ${author}`);
-        const res = await fetch(`https://openlibrary.org/search.json?q=${q}&limit=3`, {
-            signal: AbortSignal.timeout(3500)
-        });
-        if (res.ok) {
-            const data = (await res.json()) as { docs?: { cover_i?: number }[] };
-            const hit = data.docs?.find((doc) => typeof doc.cover_i === 'number');
-            if (hit?.cover_i) {
-                return `https://covers.openlibrary.org/b/id/${hit.cover_i}-M.jpg`;
-            }
-        }
-    } catch {
-        // Use verified fallback cover ID
-    }
-    return `https://covers.openlibrary.org/b/id/${fallbackId}-M.jpg`;
 }
 
 export async function getBooksWithCovers(): Promise<BookCardItem[]> {
@@ -110,16 +82,9 @@ export async function getBooksWithCovers(): Promise<BookCardItem[]> {
                 if (parsed.length > 0) return parsed;
             }
         } catch {
-            // Fall through to curated favorite books with Open Library covers
+            // Fall through to verified local covers
         }
     }
 
-    return Promise.all(
-        FAVORITE_BOOKS.map(async (book) => ({
-            title: book.title,
-            author: book.author,
-            url: book.url,
-            cover: book.pinnedCover ?? (await fetchOpenLibraryCover(book.title, book.author, book.fallbackCoverId))
-        }))
-    );
+    return FAVORITE_BOOKS;
 }
