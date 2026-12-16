@@ -1,44 +1,53 @@
 ---
 import { marked } from 'marked';
-import siteConfig from '../data/site-config';
+import { interests } from '../data/interests';
 import type { Hero as HeroProps } from '../types';
 
 type Props = HeroProps;
 
 const { title, text, actions } = Astro.props;
-const socialLinks = siteConfig.socialLinks ?? [];
+// Only links that do NOT already appear in Nav, Widget headers, or Footer (zero duplicate links)
+const heroLinks = [
+    { text: 'GitHub', href: 'https://github.com/avsaditya19', external: true },
+    { text: 'LinkedIn', href: 'https://linkedin.com/in/avsaditya', external: true },
+    { text: 'X/Twitter', href: 'https://twitter.com/avsaditya', external: true },
+    { text: 'RSVP App', href: 'https://rsvp.aditya19.dev', external: true },
+    ...(actions ?? []).map((a) => ({ text: a.text, href: a.href, external: false }))
+];
 ---
 
-{(title || text || socialLinks.length > 0) && (
-    <section class="mb-12 sm:mb-14">
+{(title || text) && (
+    <section class="mb-10 sm:mb-12">
         {title && (
-            <h1 class="text-main mb-2 text-2xl font-semibold tracking-tight sm:text-[1.85rem]">
+            <h1 class="text-main mb-2 text-2xl font-semibold tracking-tight sm:text-[1.95rem]">
                 {title}
             </h1>
         )}
         {text && (
             <div
-                class="text-secondary mb-6 max-w-[58ch] text-[15px] leading-relaxed [&>p]:m-0"
+                class="text-secondary mb-5 max-w-[60ch] text-[15px] leading-relaxed [&>p]:m-0"
                 set:html={marked.parse(text)}
             />
         )}
+        <div class="mb-5 flex flex-wrap gap-1.5">
+            {interests.map((item) => (
+                <span
+                    class="rounded-md border px-2.5 py-0.5 font-mono text-[11px]"
+                    style="color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); background-color: color-mix(in srgb, var(--accent) 10%, transparent);"
+                >
+                    {item}
+                </span>
+            ))}
+        </div>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {socialLinks.map((link) => (
+            {heroLinks.map((link) => (
                 <a
                     href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
                     class="text-secondary hover:text-accent hover:border-accent border-b border-transparent pb-0.5 text-sm transition-colors"
                 >
                     {link.text}
-                </a>
-            ))}
-            {actions?.map((action) => (
-                <a
-                    href={action.href}
-                    class="text-secondary hover:text-accent hover:border-accent border-b border-transparent pb-0.5 text-sm transition-colors"
-                >
-                    {action.text}
                 </a>
             ))}
         </div>

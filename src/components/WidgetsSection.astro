@@ -1,31 +1,32 @@
 ---
-import { interests, profiles, PROFILE_URLS } from '../data/interests';
+import { PROFILE_URLS } from '../data/interests';
 import { getBooksWithCovers } from '../utils/goodreads';
 import { getLetterboxdSections } from '../utils/letterboxd';
-import { getSpotifyData } from '../utils/spotify';
+import { getFavoriteBands } from '../utils/spotify';
 
-const [{ favorites, favRecents }, { bands, playlists }, bookCovers] = await Promise.all([
+const [{ favorites, favRecents }, bands, bookCovers] = await Promise.all([
     getLetterboxdSections(),
-    getSpotifyData(),
+    getFavoriteBands(),
     getBooksWithCovers()
 ]);
 ---
 
-<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-    <!-- Movies Widget (Letterboxd: 4 Favorites + Fav Recents) -->
+<div class="grid grid-cols-1 gap-4">
+    <!-- Movies Widget (Letterboxd: 5 Favorites + 5 Fav Recents) -->
     <section
-        class="border-main bg-muted/40 rounded-xl border p-5 md:col-span-2"
+        class="border-main bg-muted/45 rounded-xl border p-5 transition-colors hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border-main))]"
         aria-label="Movies on Letterboxd"
     >
         <div class="border-main mb-4 flex items-baseline justify-between border-b pb-2.5">
-            <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
+            <h2 class="text-muted inline-flex items-center gap-2 font-mono text-xs font-medium tracking-widest uppercase">
+                <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent);" aria-hidden="true"></span>
                 Movies · Letterboxd
             </h2>
             <a
                 href={PROFILE_URLS.letterboxd}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-muted hover:text-accent font-mono text-xs transition-colors"
+                class="text-accent hover:underline font-mono text-xs underline-offset-4 transition-colors"
             >
                 @adityashesha &#8599;
             </a>
@@ -33,14 +34,14 @@ const [{ favorites, favRecents }, { bands, playlists }, bookCovers] = await Prom
 
         <div class="space-y-5">
             <div>
-                <div class="text-muted mb-2.5 font-mono text-[11px] uppercase tracking-wider">4 Favorites</div>
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div class="text-muted mb-2.5 font-mono text-[11px] uppercase tracking-wider">Favorites</div>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
                     {favorites.map((film) => (
                         <a
                             href={film.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
+                            class="group border-main bg-main/65 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-all duration-200 hover:-translate-y-0.5"
                         >
                             <div class="bg-muted aspect-[2/3] w-full overflow-hidden">
                                 {film.poster ? (
@@ -48,6 +49,7 @@ const [{ favorites, favRecents }, { bands, playlists }, bookCovers] = await Prom
                                         src={film.poster}
                                         alt={`${film.title} (${film.year})`}
                                         loading="lazy"
+                                        referrerpolicy="no-referrer"
                                         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                                     />
                                 ) : (
@@ -72,13 +74,13 @@ const [{ favorites, favRecents }, { bands, playlists }, bookCovers] = await Prom
 
             <div>
                 <div class="text-muted mb-2.5 font-mono text-[11px] uppercase tracking-wider">Fav Recents</div>
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
                     {favRecents.map((film) => (
                         <a
                             href={film.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
+                            class="group border-main bg-main/65 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-all duration-200 hover:-translate-y-0.5"
                         >
                             <div class="bg-muted aspect-[2/3] w-full overflow-hidden">
                                 {film.poster ? (
@@ -86,6 +88,7 @@ const [{ favorites, favRecents }, { bands, playlists }, bookCovers] = await Prom
                                         src={film.poster}
                                         alt={`${film.title} (${film.year})`}
                                         loading="lazy"
+                                        referrerpolicy="no-referrer"
                                         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                                     />
                                 ) : (
@@ -110,123 +113,78 @@ const [{ favorites, favRecents }, { bands, playlists }, bookCovers] = await Prom
         </div>
     </section>
 
-    <!-- Music Widget (Spotify Profile Import + Artwork) -->
+    <!-- Music Widget (Spotify Artwork Cards Only — No Playlists, No Songs) -->
     <section
-        class="border-main bg-muted/40 rounded-xl border p-5 md:col-span-2"
-        aria-label="Music on Spotify"
+        class="border-main bg-muted/45 rounded-xl border p-5 transition-colors hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border-main))]"
+        aria-label="Favorite bands on Spotify"
     >
         <div class="border-main mb-4 flex items-baseline justify-between border-b pb-2.5">
-            <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
+            <h2 class="text-muted inline-flex items-center gap-2 font-mono text-xs font-medium tracking-widest uppercase">
+                <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent);" aria-hidden="true"></span>
                 Music · Spotify
             </h2>
             <a
                 href={PROFILE_URLS.spotify}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-muted hover:text-accent font-mono text-xs transition-colors"
+                class="text-accent hover:underline font-mono text-xs underline-offset-4 transition-colors"
             >
                 Spotify Profile &#8599;
             </a>
         </div>
-
-        <div class="space-y-5">
-            <div>
-                <div class="text-muted mb-2.5 font-mono text-[11px] uppercase tracking-wider">Favorite Bands</div>
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {bands.map((band) => (
-                        <a
-                            href={band.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
-                        >
-                            <div class="bg-muted aspect-square w-full overflow-hidden">
-                                {band.image ? (
-                                    <img
-                                        src={band.image}
-                                        alt={band.title}
-                                        loading="lazy"
-                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                                    />
-                                ) : (
-                                    <div class="text-muted flex h-full w-full items-center justify-center p-3 text-center font-mono text-xs">
-                                        {band.title}
-                                    </div>
-                                )}
-                            </div>
-                            <div class="p-2.5">
-                                <div class="text-main group-hover:text-accent truncate text-xs font-medium transition-colors">
-                                    {band.title}
-                                </div>
-                                <div class="text-muted mt-0.5 truncate font-mono text-[11px]">{band.subtitle}</div>
-                            </div>
-                        </a>
-                    ))}
-                </div>
-            </div>
-
-            <div>
-                <div class="text-muted mb-2.5 font-mono text-[11px] uppercase tracking-wider">Playlists from Spotify</div>
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {playlists.map((playlist) => (
-                        <a
-                            href={playlist.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
-                        >
-                            <div class="bg-muted aspect-square w-full overflow-hidden">
-                                {playlist.image ? (
-                                    <img
-                                        src={playlist.image}
-                                        alt={playlist.title}
-                                        loading="lazy"
-                                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                                    />
-                                ) : (
-                                    <div class="text-muted flex h-full w-full items-center justify-center p-3 text-center font-mono text-xs">
-                                        {playlist.title}
-                                    </div>
-                                )}
-                            </div>
-                            <div class="p-2.5">
-                                <div class="text-main group-hover:text-accent truncate text-xs font-medium transition-colors">
-                                    {playlist.title}
-                                </div>
-                                <div class="text-muted mt-0.5 truncate font-mono text-[11px]">{playlist.subtitle}</div>
-                            </div>
-                        </a>
-                    ))}
-                </div>
-            </div>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {bands.map((band) => (
+                <a
+                    href={band.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group border-main bg-main/65 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-all duration-200 hover:-translate-y-0.5"
+                >
+                    <div class="bg-muted aspect-square w-full overflow-hidden">
+                        <img
+                            src={band.image}
+                            alt={band.name}
+                            loading="lazy"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                    </div>
+                    <div class="p-2.5">
+                        <div class="text-main group-hover:text-accent truncate text-xs font-medium transition-colors">
+                            {band.name}
+                        </div>
+                        <div class="text-muted mt-0.5 truncate font-mono text-[11px]">{band.genre}</div>
+                    </div>
+                </a>
+            ))}
         </div>
     </section>
 
-    <!-- Reading Widget (Goodreads + Book Covers) -->
+    <!-- Books Widget (Goodreads + Book Covers) -->
     <section
-        class="border-main bg-muted/40 rounded-xl border p-5 md:col-span-2"
+        class="border-main bg-muted/45 rounded-xl border p-5 transition-colors hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border-main))]"
         aria-label="Books on Goodreads"
     >
         <div class="border-main mb-4 flex items-baseline justify-between border-b pb-2.5">
-            <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
+            <h2 class="text-muted inline-flex items-center gap-2 font-mono text-xs font-medium tracking-widest uppercase">
+                <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent);" aria-hidden="true"></span>
                 Books · Goodreads
             </h2>
             <a
                 href={PROFILE_URLS.goodreads}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-muted hover:text-accent font-mono text-xs transition-colors"
+                class="text-accent hover:underline font-mono text-xs underline-offset-4 transition-colors"
             >
                 Goodreads Profile &#8599;
             </a>
         </div>
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
             {bookCovers.map((book) => (
                 <a
                     href={book.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="group border-main bg-main/60 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-colors"
+                    class="group border-main bg-main/65 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-all duration-200 hover:-translate-y-0.5"
                 >
                     <div class="bg-muted aspect-[2/3] w-full overflow-hidden">
                         <img
@@ -243,49 +201,7 @@ const [{ favorites, favRecents }, { bands, playlists }, bookCovers] = await Prom
                             </div>
                             <div class="text-muted mt-0.5 truncate font-mono text-[11px]">{book.author}</div>
                         </div>
-                        <span
-                            class:list={[
-                                'mt-1.5 font-mono text-[11px]',
-                                book.status === 'Reading' ? 'text-accent' : 'text-muted'
-                            ]}
-                        >
-                            {book.status}
-                        </span>
                     </div>
-                </a>
-            ))}
-        </div>
-    </section>
-
-    <!-- Elsewhere / Social Links Widget -->
-    <section
-        class="border-main bg-muted/40 rounded-xl border p-5 md:col-span-2"
-        aria-label="Social profiles and links"
-    >
-        <div class="border-main mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b pb-2.5">
-            <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">
-                Elsewhere · Profiles
-            </h2>
-            <div class="flex flex-wrap gap-1.5">
-                {interests.map((item) => (
-                    <span class="border-main bg-main/60 text-secondary rounded border px-2 py-0.5 font-mono text-[10px]">
-                        {item}
-                    </span>
-                ))}
-            </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-            {profiles.map((profile) => (
-                <a
-                    href={profile.url}
-                    target={profile.url.startsWith('mailto:') ? undefined : '_blank'}
-                    rel={profile.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                    class="border-main bg-main/50 hover:border-accent hover:bg-main group flex flex-col rounded-lg border px-3 py-2.5 transition-colors"
-                >
-                    <span class="text-main group-hover:text-accent text-xs font-medium transition-colors">
-                        {profile.label}
-                    </span>
-                    <span class="text-muted mt-0.5 truncate font-mono text-[11px]">{profile.handle}</span>
                 </a>
             ))}
         </div>

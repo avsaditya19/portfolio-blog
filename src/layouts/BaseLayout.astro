@@ -28,8 +28,8 @@ const { showHeader: _showHeader = true, ...head } = Astro.props;
         <ClientRouter />
         <script is:inline src="/theme-toggle.js"></script>
     </head>
-    <body class="bg-main text-main font-sans leading-relaxed">
-        <div class="mx-auto flex min-h-screen w-full max-w-[840px] flex-col px-5 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20">
+    <body class="bg-main text-main forest-glow min-h-screen font-sans leading-relaxed">
+        <div class="mx-auto flex min-h-screen w-full max-w-[900px] flex-col px-5 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20">
             <Nav />
             <main class="grow">
                 <slot />

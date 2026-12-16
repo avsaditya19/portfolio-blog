@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import Hero from '../components/Hero.astro';
 import WidgetsSection from '../components/WidgetsSection.astro';
+import { PROFILE_URLS } from '../data/interests';
 import siteConfig from '../data/site-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { sortItemsByDateDesc } from '../utils/data-utils';
@@ -20,23 +21,24 @@ const featuredProjects = projects.filter(({ data }) => data.isFeatured);
     <Hero {...siteConfig.hero} />
 
     <div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <!-- Projects Bento Widget -->
+        <!-- Projects Bento Widget (Header avoids repeating /projects link in Nav) -->
         <section
-            class="border-main bg-muted/40 flex flex-col justify-between rounded-xl border p-5"
+            class="border-main bg-muted/45 flex flex-col justify-between rounded-xl border p-5 transition-colors hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border-main))]"
             aria-label="Featured projects"
         >
             <div>
                 <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
-                    <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Projects</h2>
-                    <a href="/projects" class="text-muted hover:text-accent font-mono text-xs transition-colors">
-                        All &rarr;
-                    </a>
+                    <h2 class="text-muted inline-flex items-center gap-2 font-mono text-xs font-medium tracking-widest uppercase">
+                        <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent);" aria-hidden="true"></span>
+                        Projects
+                    </h2>
+                    <span class="text-muted font-mono text-[11px]">Shipped</span>
                 </div>
                 <div class="flex flex-col gap-1">
                     {featuredProjects.map((project) => (
                         <a
                             href={`/projects/${project.id}/`}
-                            class="group hover:bg-main/70 -mx-2 block rounded-lg px-2 py-2.5 transition-colors"
+                            class="group hover:bg-main/75 -mx-2 block rounded-lg px-2 py-2.5 transition-colors"
                         >
                             <div class="flex items-baseline justify-between gap-3">
                                 <h3 class="text-main group-hover:text-accent text-sm font-medium transition-colors">
@@ -57,16 +59,24 @@ const featuredProjects = projects.filter(({ data }) => data.isFeatured);
             </div>
         </section>
 
-        <!-- Writing & Medium Bento Widget -->
+        <!-- Writing & Medium Bento Widget (Medium profile link lives only here) -->
         <section
-            class="border-main bg-muted/40 flex flex-col justify-between rounded-xl border p-5"
+            class="border-main bg-muted/45 flex flex-col justify-between rounded-xl border p-5 transition-colors hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border-main))]"
             aria-label="Writing and Medium"
         >
             <div>
                 <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
-                    <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Writing</h2>
-                    <a href="/blog" class="text-muted hover:text-accent font-mono text-xs transition-colors">
-                        All &rarr;
+                    <h2 class="text-muted inline-flex items-center gap-2 font-mono text-xs font-medium tracking-widest uppercase">
+                        <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent);" aria-hidden="true"></span>
+                        Writing
+                    </h2>
+                    <a
+                        href={PROFILE_URLS.medium}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-accent hover:underline font-mono text-xs underline-offset-4 transition-colors"
+                    >
+                        Medium &#8599;
                     </a>
                 </div>
                 <div class="flex flex-col gap-1">
@@ -75,7 +85,7 @@ const featuredProjects = projects.filter(({ data }) => data.isFeatured);
                             href={post.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="group hover:bg-main/70 -mx-2 block rounded-lg px-2 py-2.5 transition-colors"
+                            class="group hover:bg-main/75 -mx-2 block rounded-lg px-2 py-2.5 transition-colors"
                         >
                             <div class="flex items-baseline justify-between gap-3">
                                 <h3 class="text-main group-hover:text-accent text-sm font-medium transition-colors">
@@ -93,7 +103,7 @@ const featuredProjects = projects.filter(({ data }) => data.isFeatured);
                     {featuredPosts.map((post) => (
                         <a
                             href={`/blog/${post.id}/`}
-                            class="group hover:bg-main/70 -mx-2 block rounded-lg px-2 py-2.5 transition-colors"
+                            class="group hover:bg-main/75 -mx-2 block rounded-lg px-2 py-2.5 transition-colors"
                         >
                             <div class="flex items-baseline justify-between gap-3">
                                 <h3 class="text-main group-hover:text-accent text-sm font-medium transition-colors">

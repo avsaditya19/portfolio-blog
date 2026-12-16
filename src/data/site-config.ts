@@ -29,16 +29,8 @@ const siteConfig: SiteConfig = {
     ],
     footerNavLinks: [
         {
-            text: 'About',
-            href: '/about'
-        },
-        {
             text: 'Tags',
             href: '/tags'
-        },
-        {
-            text: 'Contact',
-            href: '/contact'
         },
         {
             text: 'RSS',
@@ -83,10 +75,6 @@ const siteConfig: SiteConfig = {
         title: "Hi, I'm Aditya.",
         text: "I work as a **Software Engineer**. I live and travel for music, movies, football, culture, and literature.",
         actions: [
-            {
-                text: 'About',
-                href: '/about'
-            },
             {
                 text: 'Contact',
                 href: '/contact'

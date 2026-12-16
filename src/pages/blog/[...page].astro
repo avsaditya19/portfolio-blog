@@ -49,9 +49,7 @@ const mediumPosts = page.currentPage === 1 ? await getMediumPosts() : [];
     <section>
         <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
             <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Notes</h2>
-            <a href="/tags" class="text-muted hover:text-accent font-mono text-xs transition-colors">
-                Tags &rarr;
-            </a>
+            <span class="text-muted font-mono text-xs">Archive</span>
         </div>
         <div class="flex flex-col">
             {blog.map((post) => (

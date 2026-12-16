@@ -1,7 +1,6 @@
 export type BookCardItem = {
     title: string;
     author: string;
-    status: string;
     url: string;
     cover: string;
 };
@@ -10,40 +9,41 @@ export type BookCardItem = {
 // to automatically sync live Goodreads shelves & covers at build time.
 const GOODREADS_RSS_URL = import.meta.env.GOODREADS_RSS_URL || '';
 
-const CURATED_BOOKS: {
+const FAVORITE_BOOKS: {
     title: string;
     author: string;
-    status: string;
     url: string;
     fallbackCoverId: number;
 }[] = [
     {
         title: 'The God of Small Things',
         author: 'Arundhati Roy',
-        status: 'Favorite',
-        url: 'https://www.goodreads.com/search?q=The+God+of+Small+Things',
+        url: 'https://www.goodreads.com/search?q=The+God+of+Small+Things+Arundhati+Roy',
         fallbackCoverId: 10513792
     },
     {
-        title: 'Norwegian Wood',
-        author: 'Haruki Murakami',
-        status: 'Reading',
-        url: 'https://www.goodreads.com/search?q=Norwegian+Wood+Murakami',
-        fallbackCoverId: 2237620
+        title: 'The Catcher in the Rye',
+        author: 'J.D. Salinger',
+        url: 'https://www.goodreads.com/search?q=The+Catcher+in+the+Rye+Salinger',
+        fallbackCoverId: 9273490
     },
     {
-        title: 'The Hobbit',
-        author: 'J.R.R. Tolkien',
-        status: 'Favorite',
-        url: 'https://www.goodreads.com/search?q=The+Hobbit+Tolkien',
-        fallbackCoverId: 14627509
+        title: 'Mother Mary Comes to Me',
+        author: 'Arundhati Roy',
+        url: 'https://www.goodreads.com/search?q=Mother+Mary+Comes+to+Me+Arundhati+Roy',
+        fallbackCoverId: 14981460
     },
     {
-        title: 'Sapiens',
-        author: 'Yuval Noah Harari',
-        status: 'Completed',
-        url: 'https://www.goodreads.com/search?q=Sapiens+Harari',
-        fallbackCoverId: 8634250
+        title: 'The Great Gatsby',
+        author: 'F. Scott Fitzgerald',
+        url: 'https://www.goodreads.com/search?q=The+Great+Gatsby+Fitzgerald',
+        fallbackCoverId: 10590366
+    },
+    {
+        title: 'English, August',
+        author: 'Upamanyu Chatterjee',
+        url: 'https://www.goodreads.com/search?q=English+August+Upamanyu+Chatterjee',
+        fallbackCoverId: 859199
     }
 ];
 
@@ -60,18 +60,18 @@ function extractTag(block: string, tagName: string): string {
 async function fetchOpenLibraryCover(title: string, author: string, fallbackId: number): Promise<string> {
     try {
         const q = encodeURIComponent(`${title} ${author}`);
-        const res = await fetch(`https://openlibrary.org/search.json?q=${q}&limit=1`, {
+        const res = await fetch(`https://openlibrary.org/search.json?q=${q}&limit=3`, {
             signal: AbortSignal.timeout(3500)
         });
         if (res.ok) {
             const data = (await res.json()) as { docs?: { cover_i?: number }[] };
-            const coverId = data.docs?.[0]?.cover_i;
-            if (coverId) {
-                return `https://covers.openlibrary.org/b/id/${coverId}-M.jpg`;
+            const hit = data.docs?.find((doc) => typeof doc.cover_i === 'number');
+            if (hit?.cover_i) {
+                return `https://covers.openlibrary.org/b/id/${hit.cover_i}-M.jpg`;
             }
         }
     } catch {
-        // Use fallback cover ID
+        // Use verified fallback cover ID
     }
     return `https://covers.openlibrary.org/b/id/${fallbackId}-M.jpg`;
 }
@@ -91,31 +91,28 @@ export async function getBooksWithCovers(): Promise<BookCardItem[]> {
                     const link = extractTag(item, 'link');
                     const cover =
                         extractTag(item, 'book_medium_image_url') || extractTag(item, 'book_image_url');
-                    const shelves = extractTag(item, 'user_shelves') || 'read';
                     if (!title || !cover) continue;
 
                     parsed.push({
                         title,
                         author,
-                        status: shelves.includes('currently-reading') ? 'Reading' : 'Read',
-                        url: link || 'https://www.goodreads.com/user/show/9145100-aditya',
+                        url: link || `https://www.goodreads.com/search?q=${encodeURIComponent(title)}`,
                         cover
                     });
-                    if (parsed.length >= 4) break;
+                    if (parsed.length >= 5) break;
                 }
 
                 if (parsed.length > 0) return parsed;
             }
         } catch {
-            // Fall through to Open Library cover resolution
+            // Fall through to curated favorite books with Open Library covers
         }
     }
 
     return Promise.all(
-        CURATED_BOOKS.map(async (book) => ({
+        FAVORITE_BOOKS.map(async (book) => ({
             title: book.title,
             author: book.author,
-            status: book.status,
             url: book.url,
             cover: await fetchOpenLibraryCover(book.title, book.author, book.fallbackCoverId)
         }))

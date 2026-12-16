@@ -13,24 +13,32 @@ Hi. I work as a Software Engineer. I live and travel for music, movies, football
 
 Bands always in rotation ([Spotify Profile](https://open.spotify.com/user/31b23tw2qrj3ch4qjkewxuutfhty)):
 
-- **Pink Floyd** — *Echoes*, *Time*, *Wish You Were Here*
-- **Led Zeppelin** — *Kashmir*, *Since I've Been Loving You*
-- **Alice in Chains** — *Nutshell*, *Would?*, *Rooster*
-- **Oasis** — *Live Forever*, *Champagne Supernova*
+- **Pink Floyd**
+- **Alice in Chains**
+- **Linkin Park**
+- **Guns N' Roses**
+- **Oasis**
 
 ## Movies
 
-Log and ratings on [Letterboxd (@adityashesha)](https://letterboxd.com/adityashesha/).
+Favorites and ratings on [Letterboxd (@adityashesha)](https://letterboxd.com/adityashesha/):
+
+- **The Dreamers** *(2003)*
+- **Paris, Texas** *(1984)*
+- **Grave of the Fireflies** *(1988)*
+- **Before Sunrise** *(1995)*
+- **Into the Wild** *(2007)*
 
 ## Reading
 
-Books on my shelf and favorites ([Goodreads Profile](https://www.goodreads.com/user/show/9145100-aditya)):
+Books on my shelf ([Goodreads Profile](https://www.goodreads.com/user/show/9145100-aditya)):
 
 - **The God of Small Things** — Arundhati Roy
-- **Norwegian Wood** — Haruki Murakami *(Reading)*
-- **The Hobbit** — J.R.R. Tolkien
-- **Sapiens** — Yuval Noah Harari
+- **The Catcher in the Rye** — J.D. Salinger
+- **Mother Mary Comes to Me** — Arundhati Roy
+- **The Great Gatsby** — F. Scott Fitzgerald
+- **English, August** — Upamanyu Chatterjee
 
 ## Connect
 
-You can find my work on [GitHub](https://github.com/avsaditya19), connect on [LinkedIn](https://linkedin.com/in/avsaditya) or [X/Twitter](https://twitter.com/avsaditya), read my essays on [Medium](https://medium.com/@avsaditya19), check out my event app at [rsvp.aditya19.dev](https://rsvp.aditya19.dev), or [get in touch](/contact).
+Find me on [GitHub](https://github.com/avsaditya19), [LinkedIn](https://linkedin.com/in/avsaditya), [X/Twitter](https://twitter.com/avsaditya), or [Medium](https://medium.com/@avsaditya19), check out [rsvp.aditya19.dev](https://rsvp.aditya19.dev), or [get in touch](/contact).

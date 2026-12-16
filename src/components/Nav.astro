@@ -11,8 +11,13 @@ const navLinks = siteConfig.headerNavLinks ?? [];
         <div class="flex flex-wrap items-center gap-5">
             <a
                 href="/"
-                class="text-muted hover:text-main font-mono text-sm font-medium tracking-tight transition-colors"
+                class="text-main hover:text-accent inline-flex items-center gap-2 font-mono text-sm font-medium tracking-tight transition-colors"
             >
+                <span
+                    class="h-2 w-2 rounded-full"
+                    style="background-color: var(--accent); box-shadow: 0 0 10px var(--accent);"
+                    aria-hidden="true"
+                ></span>
                 aditya19.dev
             </a>
             {navLinks.length > 0 && (

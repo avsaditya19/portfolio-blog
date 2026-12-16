@@ -3,7 +3,6 @@ export type LetterboxdFilm = {
     year: string;
     rating: string;
     numericRating: number;
-    liked: boolean;
     link: string;
     poster: string | null;
     watchedDate: string;
@@ -11,50 +10,95 @@ export type LetterboxdFilm = {
 
 const LETTERBOXD_RSS_URL = 'https://letterboxd.com/adityashesha/rss/';
 
-// Note: Letterboxd profile HTML (for the 4 pinned profile favorites) is behind Cloudflare challenge,
-// so we can pin explicit titles here OR pick top 5-star favorites from the RSS feed.
-const PINNED_FAVORITE_SLUGS: string[] = [];
+const FAVORITE_MOVIES: {
+    title: string;
+    year: string;
+    link: string;
+    wikiPage: string;
+    fallbackPoster: string;
+}[] = [
+    {
+        title: 'The Dreamers',
+        year: '2003',
+        link: 'https://letterboxd.com/film/the-dreamers/',
+        wikiPage: 'The_Dreamers_(2003_film)',
+        fallbackPoster: 'https://upload.wikimedia.org/wikipedia/en/b/b3/The_Dreamers_movie.jpg'
+    },
+    {
+        title: 'Paris, Texas',
+        year: '1984',
+        link: 'https://letterboxd.com/film/paris-texas/',
+        wikiPage: 'Paris,_Texas_(film)',
+        fallbackPoster: 'https://upload.wikimedia.org/wikipedia/en/d/db/Paris%2C_Texas_%281984_film_poster%29.png'
+    },
+    {
+        title: 'Grave of the Fireflies',
+        year: '1988',
+        link: 'https://letterboxd.com/film/grave-of-the-fireflies/',
+        wikiPage: 'Grave_of_the_Fireflies',
+        fallbackPoster: 'https://upload.wikimedia.org/wikipedia/en/a/a5/Grave_of_the_Fireflies_Japanese_poster.jpg'
+    },
+    {
+        title: 'Before Sunrise',
+        year: '1995',
+        link: 'https://letterboxd.com/film/before-sunrise/',
+        wikiPage: 'Before_Sunrise',
+        fallbackPoster: 'https://upload.wikimedia.org/wikipedia/en/d/da/Before_Sunrise_poster.jpg'
+    },
+    {
+        title: 'Into the Wild',
+        year: '2007',
+        link: 'https://letterboxd.com/film/into-the-wild/',
+        wikiPage: 'Into_the_Wild_(film)',
+        fallbackPoster: 'https://upload.wikimedia.org/wikipedia/en/d/dc/Into_the_Wild_%282007_film_poster%29.png'
+    }
+];
 
-const FALLBACK_FILMS: LetterboxdFilm[] = [
+const FALLBACK_RECENTS: LetterboxdFilm[] = [
     {
         title: 'Amélie',
         year: '2001',
         rating: '★★★★★',
         numericRating: 5.0,
-        liked: true,
         link: 'https://letterboxd.com/adityashesha/film/amelie/1/',
         poster: null,
         watchedDate: '2026-11-28'
     },
     {
-        title: "One Flew Over the Cuckoo's Nest",
-        year: '1975',
-        rating: '★★★★★',
-        numericRating: 5.0,
-        liked: false,
-        link: 'https://letterboxd.com/adityashesha/film/one-flew-over-the-cuckoos-nest/1/',
+        title: 'Gravity',
+        year: '2013',
+        rating: '★★★★',
+        numericRating: 4.0,
+        link: 'https://letterboxd.com/adityashesha/film/gravity-2013/',
         poster: null,
-        watchedDate: '2012-02-17'
+        watchedDate: '2016-01-02'
     },
     {
-        title: "Ocean's Eleven",
-        year: '2001',
-        rating: '★★★★★',
-        numericRating: 5.0,
-        liked: false,
-        link: 'https://letterboxd.com/adityashesha/film/oceans-eleven-2001/1/',
+        title: 'The Spectacular Now',
+        year: '2013',
+        rating: '★★★★',
+        numericRating: 4.0,
+        link: 'https://letterboxd.com/adityashesha/film/the-spectacular-now/',
         poster: null,
-        watchedDate: '2012-02-19'
+        watchedDate: '2016-01-02'
     },
     {
-        title: 'Se7en',
-        year: '1995',
-        rating: '★★★★★',
-        numericRating: 5.0,
-        liked: false,
-        link: 'https://letterboxd.com/adityashesha/film/se7en/',
+        title: 'The Dark Knight Rises',
+        year: '2012',
+        rating: '★★★★',
+        numericRating: 4.0,
+        link: 'https://letterboxd.com/adityashesha/film/the-dark-knight-rises/',
         poster: null,
-        watchedDate: '2012-04-18'
+        watchedDate: '2015-08-26'
+    },
+    {
+        title: 'Birdman',
+        year: '2014',
+        rating: '★★★★½',
+        numericRating: 4.5,
+        link: 'https://letterboxd.com/adityashesha/film/birdman-or-the-unexpected-virtue-of-ignorance/',
+        poster: null,
+        watchedDate: '2015-08-06'
     }
 ];
 
@@ -86,11 +130,30 @@ function formatStars(numericRating: number): string {
     return '★'.repeat(full) + half;
 }
 
+async function fetchWikiPoster(wikiPage: string, fallback: string): Promise<string> {
+    try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${wikiPage}`, {
+            signal: AbortSignal.timeout(3500),
+            headers: { 'User-Agent': 'aditya19.dev/1.0' }
+        });
+        if (res.ok) {
+            const data = (await res.json()) as { thumbnail?: { source?: string }; originalimage?: { source?: string } };
+            const rawUrl = data.thumbnail?.source || data.originalimage?.source;
+            if (rawUrl) {
+                return rawUrl.split('?')[0];
+            }
+        }
+    } catch {
+        // Use fallback poster
+    }
+    return fallback;
+}
+
 export async function getLetterboxdSections(): Promise<{
     favorites: LetterboxdFilm[];
     favRecents: LetterboxdFilm[];
 }> {
-    let allFilms: LetterboxdFilm[] = [];
+    let rssFilms: LetterboxdFilm[] = [];
 
     try {
         const res = await fetch(LETTERBOXD_RSS_URL, {
@@ -107,7 +170,6 @@ export async function getLetterboxdSections(): Promise<{
                 const filmTitle = extractTag(item, 'letterboxd:filmTitle');
                 const filmYear = extractTag(item, 'letterboxd:filmYear');
                 const memberRatingStr = extractTag(item, 'letterboxd:memberRating');
-                const memberLikeStr = extractTag(item, 'letterboxd:memberLike');
                 const watchedDate = extractTag(item, 'letterboxd:watchedDate');
                 const description = extractTag(item, 'description');
 
@@ -116,12 +178,11 @@ export async function getLetterboxdSections(): Promise<{
                 const numericRating = parseFloat(memberRatingStr) || 0;
                 const posterMatch = description.match(/<img[^>]+src="([^"]+)"/i);
 
-                allFilms.push({
+                rssFilms.push({
                     title: decodeHtmlEntities(filmTitle),
                     year: filmYear,
                     rating: formatStars(numericRating),
                     numericRating,
-                    liked: memberLikeStr.toLowerCase() === 'yes',
                     link,
                     poster: posterMatch ? posterMatch[1] : null,
                     watchedDate
@@ -132,36 +193,39 @@ export async function getLetterboxdSections(): Promise<{
         // Fallback handled below
     }
 
-    if (allFilms.length === 0) {
-        return {
-            favorites: FALLBACK_FILMS,
-            favRecents: FALLBACK_FILMS
-        };
-    }
+    // 1. Resolve the 5 Favorite Films (use Letterboxd RSS poster if present, else Wikipedia poster)
+    const favorites = await Promise.all(
+        FAVORITE_MOVIES.map(async (fav) => {
+            const rssMatch = rssFilms.find((r) => r.title.toLowerCase() === fav.title.toLowerCase());
+            const poster = rssMatch?.poster ?? (await fetchWikiPoster(fav.wikiPage, fav.fallbackPoster));
+            return {
+                title: fav.title,
+                year: fav.year,
+                rating: rssMatch?.rating || '★★★★★',
+                numericRating: rssMatch?.numericRating || 5.0,
+                link: fav.link,
+                poster,
+                watchedDate: rssMatch?.watchedDate || ''
+            };
+        })
+    );
 
-    // 1. 4 Favorites: pinned slugs if provided, otherwise liked/5-star top picks
-    let favorites: LetterboxdFilm[] = [];
-    if (PINNED_FAVORITE_SLUGS.length > 0) {
-        favorites = allFilms.filter((f) => PINNED_FAVORITE_SLUGS.some((slug) => f.link.includes(`/film/${slug}`)));
-    }
-    if (favorites.length < 4) {
-        const topRated = allFilms.filter(
-            (f) => (f.liked || f.numericRating >= 5.0) && !favorites.some((fav) => fav.title === f.title)
-        );
-        favorites = [...favorites, ...topRated].slice(0, 4);
-    }
-
-    // 2. Fav Recents: sorted by watchedDate descending, keeping high-rated (>= 4.0) recent logs not already in favorites
-    const favTitles = new Set(favorites.map((f) => f.title));
-    const sortedByWatched = [...allFilms].sort((a, b) => (b.watchedDate || '').localeCompare(a.watchedDate || ''));
-    const highRatedRecents = sortedByWatched.filter((f) => f.numericRating >= 4.0 && !favTitles.has(f.title));
-    const favRecents =
-        highRatedRecents.length >= 4
-            ? highRatedRecents.slice(0, 4)
-            : sortedByWatched.filter((f) => f.numericRating >= 4.0).slice(0, 4);
+    // 2. Fav Recents: 5 highest-rated (>= 4.0) recent watches from RSS, excluding the 5 favorites
+    const favTitleSet = new Set(FAVORITE_MOVIES.map((f) => f.title.toLowerCase()));
+    const seenLinks = new Set<string>();
+    const favRecents = [...rssFilms]
+        .sort((a, b) => (b.watchedDate || '').localeCompare(a.watchedDate || ''))
+        .filter((film) => {
+            if (film.numericRating < 4.0) return false;
+            if (favTitleSet.has(film.title.toLowerCase())) return false;
+            if (seenLinks.has(film.link)) return false;
+            seenLinks.add(film.link);
+            return true;
+        })
+        .slice(0, 5);
 
     return {
-        favorites: favorites.slice(0, 4),
-        favRecents: favRecents.slice(0, 4)
+        favorites,
+        favRecents: favRecents.length > 0 ? favRecents : FALLBACK_RECENTS
     };
 }
