@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 export type LetterboxdFilm = {
     title: string;
     year: string;
@@ -7,6 +10,7 @@ export type LetterboxdFilm = {
     poster: string | null;
     watchedDate: string;
     sortTimestamp: number;
+    rowOrder: number;
 };
 
 const LETTERBOXD_RSS_URL = 'https://letterboxd.com/adityashesha/rss/';
@@ -15,98 +19,47 @@ const FAVORITE_MOVIES: {
     title: string;
     year: string;
     link: string;
-    wikiPage: string;
-    fallbackPoster: string;
+    poster: string;
 }[] = [
     {
         title: 'The Dreamers',
         year: '2003',
         link: 'https://letterboxd.com/film/the-dreamers/',
-        wikiPage: 'The_Dreamers_(2003_film)',
-        fallbackPoster: 'https://upload.wikimedia.org/wikipedia/en/b/b3/The_Dreamers_movie.jpg'
+        poster: '/posters/the-dreamers.jpg'
     },
     {
         title: 'Paris, Texas',
         year: '1984',
         link: 'https://letterboxd.com/film/paris-texas/',
-        wikiPage: 'Paris,_Texas_(film)',
-        fallbackPoster: 'https://upload.wikimedia.org/wikipedia/en/d/db/Paris%2C_Texas_%281984_film_poster%29.png'
+        poster: '/posters/paris-texas.png'
     },
     {
         title: 'Grave of the Fireflies',
         year: '1988',
         link: 'https://letterboxd.com/film/grave-of-the-fireflies/',
-        wikiPage: 'Grave_of_the_Fireflies',
-        fallbackPoster: 'https://upload.wikimedia.org/wikipedia/en/a/a5/Grave_of_the_Fireflies_Japanese_poster.jpg'
+        poster: '/posters/grave-of-the-fireflies.jpg'
     },
     {
         title: 'Before Sunrise',
         year: '1995',
         link: 'https://letterboxd.com/film/before-sunrise/',
-        wikiPage: 'Before_Sunrise',
-        fallbackPoster: 'https://upload.wikimedia.org/wikipedia/en/d/da/Before_Sunrise_poster.jpg'
+        poster: '/posters/before-sunrise.jpg'
     },
     {
         title: 'Into the Wild',
         year: '2007',
         link: 'https://letterboxd.com/film/into-the-wild/',
-        wikiPage: 'Into_the_Wild_(film)',
-        fallbackPoster: 'https://upload.wikimedia.org/wikipedia/en/d/dc/Into_the_Wild_%282007_film_poster%29.png'
+        poster: '/posters/into-the-wild.png'
     }
 ];
 
-const FALLBACK_RECENTS: LetterboxdFilm[] = [
-    {
-        title: 'Amélie',
-        year: '2001',
-        rating: '★★★★★',
-        numericRating: 5.0,
-        link: 'https://letterboxd.com/adityashesha/film/amelie/1/',
-        poster: null,
-        watchedDate: '2026-11-28',
-        sortTimestamp: Date.parse('2026-11-28')
-    },
-    {
-        title: 'Gravity',
-        year: '2013',
-        rating: '★★★★',
-        numericRating: 4.0,
-        link: 'https://letterboxd.com/adityashesha/film/gravity-2013/',
-        poster: null,
-        watchedDate: '2016-01-02',
-        sortTimestamp: Date.parse('2016-01-02')
-    },
-    {
-        title: 'The Spectacular Now',
-        year: '2013',
-        rating: '★★★★',
-        numericRating: 4.0,
-        link: 'https://letterboxd.com/adityashesha/film/the-spectacular-now/',
-        poster: null,
-        watchedDate: '2016-01-02',
-        sortTimestamp: Date.parse('2016-01-02')
-    },
-    {
-        title: 'The Dark Knight Rises',
-        year: '2012',
-        rating: '★★★★',
-        numericRating: 4.0,
-        link: 'https://letterboxd.com/adityashesha/film/the-dark-knight-rises/',
-        poster: null,
-        watchedDate: '2015-08-26',
-        sortTimestamp: Date.parse('2015-08-26')
-    },
-    {
-        title: 'Birdman',
-        year: '2014',
-        rating: '★★★★½',
-        numericRating: 4.5,
-        link: 'https://letterboxd.com/adityashesha/film/birdman-or-the-unexpected-virtue-of-ignorance/',
-        poster: null,
-        watchedDate: '2015-08-06',
-        sortTimestamp: Date.parse('2015-08-06')
-    }
-];
+const LOCAL_RECENT_POSTERS: Record<string, string> = {
+    'amélie': '/posters/amelie.jpg',
+    'obsession': '/posters/obsession.jpg',
+    'trainspotting': '/posters/trainspotting.jpg',
+    'longlegs': '/posters/longlegs.jpg',
+    'sinners': '/posters/sinners.jpg'
+};
 
 function stripCdata(value: string): string {
     return value.replace(/^<!\[CDATA\[/, '').replace(/\]\]>$/, '').trim();
@@ -136,106 +89,162 @@ function formatStars(numericRating: number): string {
     return '★'.repeat(full) + half;
 }
 
-async function fetchWikiPoster(wikiPage: string, fallback: string): Promise<string> {
-    try {
-        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${wikiPage}`, {
-            signal: AbortSignal.timeout(3500),
-            headers: { 'User-Agent': 'aditya19.dev/1.0' }
-        });
-        if (res.ok) {
-            const data = (await res.json()) as { thumbnail?: { source?: string }; originalimage?: { source?: string } };
-            const rawUrl = data.thumbnail?.source || data.originalimage?.source;
-            if (rawUrl) {
-                return rawUrl.split('?')[0];
+function parseCsvLine(line: string): string[] {
+    const fields: string[] = [];
+    let current = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+                current += '"';
+                i++;
+            } else {
+                inQuotes = !inQuotes;
             }
+        } else if (ch === ',' && !inQuotes) {
+            fields.push(current);
+            current = '';
+        } else {
+            current += ch;
         }
-    } catch {
-        // Use fallback poster
     }
-    return fallback;
+    fields.push(current);
+    return fields;
+}
+
+function readDiaryCsv(): LetterboxdFilm[] {
+    try {
+        const csvPath = path.resolve(process.cwd(), 'src/data/letterboxd-diary.csv');
+        if (!fs.existsSync(csvPath)) return [];
+        const raw = fs.readFileSync(csvPath, 'utf-8');
+        const lines = raw.split(/\r?\n/).filter((l) => l.trim().length > 0);
+        if (lines.length < 2) return [];
+
+        const films: LetterboxdFilm[] = [];
+        // Columns: Date,Name,Year,Letterboxd URI,Rating,Rewatch,Tags,Watched Date
+        for (let i = 1; i < lines.length; i++) {
+            const cols = parseCsvLine(lines[i]);
+            if (cols.length < 8) continue;
+
+            const logDate = cols[0].trim();
+            const title = cols[1].trim();
+            const year = cols[2].trim();
+            const link = cols[3].trim();
+            const numericRating = parseFloat(cols[4].trim()) || 0;
+            const watchedDate = cols[7].trim() || logDate;
+
+            if (!title || !link) continue;
+
+            films.push({
+                title,
+                year,
+                rating: formatStars(numericRating),
+                numericRating,
+                link,
+                poster: LOCAL_RECENT_POSTERS[title.toLowerCase()] ?? null,
+                watchedDate,
+                sortTimestamp: Date.parse(watchedDate || logDate) || 0,
+                rowOrder: i
+            });
+        }
+        return films;
+    } catch {
+        return [];
+    }
+}
+
+async function fetchRssFilms(): Promise<LetterboxdFilm[]> {
+    try {
+        const res = await fetch(LETTERBOXD_RSS_URL, {
+            signal: AbortSignal.timeout(4500),
+            headers: { Accept: 'application/rss+xml, application/xml, text/xml' }
+        });
+        if (!res.ok) return [];
+
+        const xml = await res.text();
+        const items = xml.match(/<item>[\s\S]*?<\/item>/gi) ?? [];
+        const rssFilms: LetterboxdFilm[] = [];
+
+        items.forEach((item, idx) => {
+            const link = extractTag(item, 'link');
+            const filmTitle = extractTag(item, 'letterboxd:filmTitle');
+            const filmYear = extractTag(item, 'letterboxd:filmYear');
+            const memberRatingStr = extractTag(item, 'letterboxd:memberRating');
+            const watchedDate = extractTag(item, 'letterboxd:watchedDate');
+            const pubDate = extractTag(item, 'pubDate');
+            const description = extractTag(item, 'description');
+
+            if (!filmTitle || !link) return;
+
+            const decodedTitle = decodeHtmlEntities(filmTitle);
+            const numericRating = parseFloat(memberRatingStr) || 0;
+            const posterMatch = description.match(/<img[^>]+src="([^"]+)"/i);
+
+            rssFilms.push({
+                title: decodedTitle,
+                year: filmYear,
+                rating: formatStars(numericRating),
+                numericRating,
+                link,
+                poster: LOCAL_RECENT_POSTERS[decodedTitle.toLowerCase()] ?? (posterMatch ? posterMatch[1] : null),
+                watchedDate,
+                sortTimestamp: Date.parse(watchedDate || pubDate) || 0,
+                // Give live RSS entries priority when newer than CSV baseline
+                rowOrder: 10000 + (items.length - idx)
+            });
+        });
+
+        return rssFilms;
+    } catch {
+        return [];
+    }
 }
 
 export async function getLetterboxdSections(): Promise<{
     favorites: LetterboxdFilm[];
     favRecents: LetterboxdFilm[];
 }> {
-    let rssFilms: LetterboxdFilm[] = [];
+    const [csvFilms, rssFilms] = await Promise.all([Promise.resolve(readDiaryCsv()), fetchRssFilms()]);
 
-    try {
-        const res = await fetch(LETTERBOXD_RSS_URL, {
-            signal: AbortSignal.timeout(4500),
-            headers: { Accept: 'application/rss+xml, application/xml, text/xml' }
-        });
+    // Merge RSS + CSV, prioritizing newest watchedDate descending (and latest logged entry on ties)
+    const combined = [...rssFilms, ...csvFilms];
 
-        if (res.ok) {
-            const xml = await res.text();
-            const items = xml.match(/<item>[\s\S]*?<\/item>/gi) ?? [];
+    const favorites: LetterboxdFilm[] = FAVORITE_MOVIES.map((fav) => ({
+        title: fav.title,
+        year: fav.year,
+        rating: '★★★★★',
+        numericRating: 5.0,
+        link: fav.link,
+        poster: fav.poster,
+        watchedDate: '',
+        sortTimestamp: 0,
+        rowOrder: 0
+    }));
 
-            for (const item of items) {
-                const link = extractTag(item, 'link');
-                const filmTitle = extractTag(item, 'letterboxd:filmTitle');
-                const filmYear = extractTag(item, 'letterboxd:filmYear');
-                const memberRatingStr = extractTag(item, 'letterboxd:memberRating');
-                const watchedDate = extractTag(item, 'letterboxd:watchedDate');
-                const pubDate = extractTag(item, 'pubDate');
-                const description = extractTag(item, 'description');
-
-                if (!filmTitle || !link) continue;
-
-                const numericRating = parseFloat(memberRatingStr) || 0;
-                const posterMatch = description.match(/<img[^>]+src="([^"]+)"/i);
-                const sortTimestamp = Date.parse(watchedDate || pubDate) || 0;
-
-                rssFilms.push({
-                    title: decodeHtmlEntities(filmTitle),
-                    year: filmYear,
-                    rating: formatStars(numericRating),
-                    numericRating,
-                    link,
-                    poster: posterMatch ? posterMatch[1] : null,
-                    watchedDate,
-                    sortTimestamp
-                });
-            }
-        }
-    } catch {
-        // Fallback handled below
-    }
-
-    // 1. Resolve the 5 Favorite Films (use Letterboxd RSS poster if present, else Wikipedia poster)
-    const favorites = await Promise.all(
-        FAVORITE_MOVIES.map(async (fav) => {
-            const rssMatch = rssFilms.find((r) => r.title.toLowerCase() === fav.title.toLowerCase());
-            const poster = rssMatch?.poster ?? (await fetchWikiPoster(fav.wikiPage, fav.fallbackPoster));
-            return {
-                title: fav.title,
-                year: fav.year,
-                rating: rssMatch?.rating || '★★★★★',
-                numericRating: rssMatch?.numericRating || 5.0,
-                link: fav.link,
-                poster,
-                watchedDate: rssMatch?.watchedDate || '',
-                sortTimestamp: rssMatch?.sortTimestamp || 0
-            };
-        })
-    );
-
-    // 2. Fav Recents: 5 highest-rated (>= 4.0) recent watches from RSS, sorted by watched/pub date desc
     const favTitleSet = new Set(FAVORITE_MOVIES.map((f) => f.title.toLowerCase()));
-    const seenLinks = new Set<string>();
-    const favRecents = [...rssFilms]
-        .sort((a, b) => b.sortTimestamp - a.sortTimestamp)
+    const seenTitles = new Set<string>();
+
+    const favRecents = combined
+        .sort((a, b) => {
+            if (b.sortTimestamp !== a.sortTimestamp) {
+                return b.sortTimestamp - a.sortTimestamp;
+            }
+            return b.rowOrder - a.rowOrder;
+        })
         .filter((film) => {
-            if (film.numericRating < 4.0) return false;
+            const key = `${film.title.toLowerCase()}::${film.year}`;
+            if (film.numericRating < 4.5) return false;
             if (favTitleSet.has(film.title.toLowerCase())) return false;
-            if (seenLinks.has(film.link)) return false;
-            seenLinks.add(film.link);
+            if (seenTitles.has(key)) return false;
+            seenTitles.add(key);
             return true;
         })
         .slice(0, 5);
 
     return {
         favorites,
-        favRecents: favRecents.length > 0 ? favRecents : FALLBACK_RECENTS
+        favRecents
     };
 }
