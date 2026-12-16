@@ -61,52 +61,6 @@ const [{ favorites, favRecents }, bands, bookCovers] = await Promise.all([
         </div>
     </section>
 
-    <!-- Music Widget (Spotify Artwork Cards Only — No Playlists, No Songs) -->
-    <section
-        class="border-main bg-muted/45 rounded-xl border p-5 transition-colors hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border-main))]"
-        aria-label="Favorite bands on Spotify"
-    >
-        <div class="border-main mb-4 flex items-baseline justify-between border-b pb-2.5">
-            <h2 class="text-muted inline-flex items-center gap-2 font-mono text-xs font-medium tracking-widest uppercase">
-                <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent);" aria-hidden="true"></span>
-                Music · Spotify
-            </h2>
-            <a
-                href={PROFILE_URLS.spotify}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-accent hover:underline font-mono text-xs underline-offset-4 transition-colors"
-            >
-                Spotify Profile &#8599;
-            </a>
-        </div>
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
-            {bands.map((band) => (
-                <a
-                    href={band.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group border-main bg-main/65 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-all duration-200 hover:-translate-y-0.5"
-                >
-                    <div class="bg-muted aspect-square w-full overflow-hidden">
-                        <img
-                            src={band.image}
-                            alt={band.name}
-                            loading="lazy"
-                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                        />
-                    </div>
-                    <div class="p-2.5">
-                        <div class="text-main group-hover:text-accent truncate text-xs font-medium transition-colors">
-                            {band.name}
-                        </div>
-                        <div class="text-muted mt-0.5 truncate font-mono text-[11px]">{band.genre}</div>
-                    </div>
-                </a>
-            ))}
-        </div>
-    </section>
-
     <!-- Movies Widget (Letterboxd: 5 Favorites + 5 Fav Recents) -->
     <section
         class="border-main bg-muted/45 rounded-xl border p-5 transition-colors hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border-main))]"
@@ -205,6 +159,52 @@ const [{ favorites, favRecents }, bands, bookCovers] = await Promise.all([
                     ))}
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Music Widget (Spotify Artwork Cards Only — No Playlists, No Songs) -->
+    <section
+        class="border-main bg-muted/45 rounded-xl border p-5 transition-colors hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border-main))]"
+        aria-label="Favorite bands on Spotify"
+    >
+        <div class="border-main mb-4 flex items-baseline justify-between border-b pb-2.5">
+            <h2 class="text-muted inline-flex items-center gap-2 font-mono text-xs font-medium tracking-widest uppercase">
+                <span class="h-1.5 w-1.5 rounded-full" style="background-color: var(--accent);" aria-hidden="true"></span>
+                Music · Spotify
+            </h2>
+            <a
+                href={PROFILE_URLS.spotify}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent hover:underline font-mono text-xs underline-offset-4 transition-colors"
+            >
+                Spotify Profile &#8599;
+            </a>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {bands.map((band) => (
+                <a
+                    href={band.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group border-main bg-main/65 hover:border-accent flex flex-col overflow-hidden rounded-lg border transition-all duration-200 hover:-translate-y-0.5"
+                >
+                    <div class="bg-muted aspect-square w-full overflow-hidden">
+                        <img
+                            src={band.image}
+                            alt={band.name}
+                            loading="lazy"
+                            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                    </div>
+                    <div class="p-2.5">
+                        <div class="text-main group-hover:text-accent truncate text-xs font-medium transition-colors">
+                            {band.name}
+                        </div>
+                        <div class="text-muted mt-0.5 truncate font-mono text-[11px]">{band.genre}</div>
+                    </div>
+                </a>
+            ))}
         </div>
     </section>
 
