@@ -1,19 +1,13 @@
-import avatar from '../assets/images/avatar.jpg';
-import hero from '../assets/images/hero.jpg';
 import type { SiteConfig } from '../types';
 
 const siteConfig: SiteConfig = {
-    website: 'https://example.com',
-    avatar: {
-        src: avatar,
-        alt: 'Ethan Donovan'
-    },
-    title: 'Dante',
-    subtitle: 'Minimal Astro.js theme',
-    description: 'Astro.js and Tailwind CSS theme for blog and portfolio by justgoodui.com',
+    website: 'https://aditya19.dev',
+    title: 'Aditya',
+    subtitle: 'Software Engineer',
+    description: 'Hi. I work as a Software Engineer. I live and travel for music, movies, football, culture, literature.',
     image: {
         src: '/dante-preview.jpg',
-        alt: 'Dante - Astro.js and Tailwind CSS theme'
+        alt: 'Aditya — Software Engineer & Personal Blog'
     },
     headerNavLinks: [
         {
@@ -25,12 +19,12 @@ const siteConfig: SiteConfig = {
             href: '/projects'
         },
         {
-            text: 'Blog',
+            text: 'Writing',
             href: '/blog'
         },
         {
-            text: 'Tags',
-            href: '/tags'
+            text: 'About',
+            href: '/about'
         }
     ],
     footerNavLinks: [
@@ -39,40 +33,48 @@ const siteConfig: SiteConfig = {
             href: '/about'
         },
         {
+            text: 'Tags',
+            href: '/tags'
+        },
+        {
             text: 'Contact',
             href: '/contact'
         },
         {
-            text: 'Terms',
-            href: '/terms'
-        },
-        {
-            text: 'Download theme',
-            href: 'https://github.com/JustGoodUI/dante-astro-theme'
+            text: 'RSS',
+            href: '/rss.xml'
         }
     ],
     socialLinks: [
         {
-            text: 'Dribbble',
-            href: 'https://dribbble.com/'
+            text: 'GitHub',
+            href: 'https://github.com/avsaditya19'
         },
         {
-            text: 'Instagram',
-            href: 'https://instagram.com/'
+            text: 'LinkedIn',
+            href: 'https://linkedin.com/in/avsaditya'
         },
         {
             text: 'X/Twitter',
-            href: 'https://twitter.com/'
+            href: 'https://twitter.com/avsaditya'
+        },
+        {
+            text: 'Medium',
+            href: 'https://medium.com/@avsaditya19'
+        },
+        {
+            text: 'RSVP',
+            href: 'https://rsvp.aditya19.dev'
         }
     ],
     hero: {
-        title: 'Hi There & Welcome to My Corner of the Web!',
-        text: "I'm **Ethan Donovan**, a web developer at Amazing Studio, dedicated to the realms of collaboration and artificial intelligence.\nMy approach involves embracing intuition, conducting just enough research, and leveraging aesthetics as a catalyst for exceptional products.\nI have a profound appreciation for top-notch software, visual design, and the principles of product-led growth.\n\nFeel free to explore some of my coding endeavors on [GitHub](https://github.com/JustGoodUI/dante-astro-theme) or follow me on [Twitter/X](https://twitter.com/justgoodui).",
-        image: {
-            src: hero,
-            alt: 'A person sitting at a desk in front of a computer'
-        },
+        title: "Hi, I'm Aditya.",
+        text: "I work as a **Software Engineer**. I live and travel for music, movies, football, culture, and literature.",
         actions: [
+            {
+                text: 'About & Interests',
+                href: '/about'
+            },
             {
                 text: 'Get in Touch',
                 href: '/contact'
@@ -80,9 +82,9 @@ const siteConfig: SiteConfig = {
         ]
     },
     subscribe: {
-        enabled: true,
-        title: 'Subscribe to Dante Newsletter',
-        text: 'One update per week. All the latest posts directly in your inbox.',
+        enabled: false,
+        title: 'Subscribe to Newsletter',
+        text: 'Occasional posts and notes.',
         form: {
             action: '#'
         }

@@ -1,29 +1,40 @@
 ---
 import type { GetStaticPathsOptions, Page } from 'astro';
 import { type CollectionEntry, getCollection } from 'astro:content';
+import MediumPostPreview from '../../components/MediumPostPreview.astro';
 import Pagination from '../../components/Pagination.astro';
 import PostPreview from '../../components/PostPreview.astro';
 import Subscribe from '../../components/Subscribe.astro';
 import siteConfig from '../../data/site-config';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { sortItemsByDateDesc } from '../../utils/data-utils';
+import { getMediumPosts } from '../../utils/medium';
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
     const posts = (await getCollection('blog')).sort(sortItemsByDateDesc);
-    return paginate(posts, { pageSize: siteConfig.postsPerPage || 4 });
+    return paginate(posts, { pageSize: siteConfig.postsPerPage || 8 });
 }
 
 type Props = { page: Page<CollectionEntry<'blog'>> };
 
 const { page } = Astro.props;
 const blog = page.data;
+const mediumPosts = page.currentPage === 1 ? await getMediumPosts() : [];
 ---
 
-<BaseLayout title="Blog" description="Embark on a journey of personal insights and experiences through my blog" showHeader={false}>
-    <h1 class="mb-12 font-serif text-2xl leading-tight italic sm:mb-16 sm:text-4xl">Blog Archive</h1>
+<BaseLayout title="Writing" description="Notes, essays, and Medium articles by Aditya." showHeader={false}>
+    <h1 class="mb-12 font-serif text-2xl leading-tight italic sm:mb-16 sm:text-4xl">Writing</h1>
     {blog.map((post) => (
         <PostPreview post={post} class="mb-10 sm:mb-12" />
     ))}
+    {mediumPosts.length > 0 && (
+        <div class="border-main/40 mt-14 border-t border-dashed pt-12">
+            <h2 class="mb-10 font-serif text-xl italic sm:text-2xl">On Medium</h2>
+            {mediumPosts.map((post) => (
+                <MediumPostPreview post={post} class="mb-10 sm:mb-12" headingLevel="h3" />
+            ))}
+        </div>
+    )}
     <Pagination page={page} class="my-16 sm:my-24" />
     <Subscribe class="my-16 sm:my-24" />
 </BaseLayout>
