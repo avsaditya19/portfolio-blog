@@ -6,6 +6,7 @@ export type LetterboxdFilm = {
     link: string;
     poster: string | null;
     watchedDate: string;
+    sortTimestamp: number;
 };
 
 const LETTERBOXD_RSS_URL = 'https://letterboxd.com/adityashesha/rss/';
@@ -62,7 +63,8 @@ const FALLBACK_RECENTS: LetterboxdFilm[] = [
         numericRating: 5.0,
         link: 'https://letterboxd.com/adityashesha/film/amelie/1/',
         poster: null,
-        watchedDate: '2026-11-28'
+        watchedDate: '2026-11-28',
+        sortTimestamp: Date.parse('2026-11-28')
     },
     {
         title: 'Gravity',
@@ -71,7 +73,8 @@ const FALLBACK_RECENTS: LetterboxdFilm[] = [
         numericRating: 4.0,
         link: 'https://letterboxd.com/adityashesha/film/gravity-2013/',
         poster: null,
-        watchedDate: '2016-01-02'
+        watchedDate: '2016-01-02',
+        sortTimestamp: Date.parse('2016-01-02')
     },
     {
         title: 'The Spectacular Now',
@@ -80,7 +83,8 @@ const FALLBACK_RECENTS: LetterboxdFilm[] = [
         numericRating: 4.0,
         link: 'https://letterboxd.com/adityashesha/film/the-spectacular-now/',
         poster: null,
-        watchedDate: '2016-01-02'
+        watchedDate: '2016-01-02',
+        sortTimestamp: Date.parse('2016-01-02')
     },
     {
         title: 'The Dark Knight Rises',
@@ -89,7 +93,8 @@ const FALLBACK_RECENTS: LetterboxdFilm[] = [
         numericRating: 4.0,
         link: 'https://letterboxd.com/adityashesha/film/the-dark-knight-rises/',
         poster: null,
-        watchedDate: '2015-08-26'
+        watchedDate: '2015-08-26',
+        sortTimestamp: Date.parse('2015-08-26')
     },
     {
         title: 'Birdman',
@@ -98,7 +103,8 @@ const FALLBACK_RECENTS: LetterboxdFilm[] = [
         numericRating: 4.5,
         link: 'https://letterboxd.com/adityashesha/film/birdman-or-the-unexpected-virtue-of-ignorance/',
         poster: null,
-        watchedDate: '2015-08-06'
+        watchedDate: '2015-08-06',
+        sortTimestamp: Date.parse('2015-08-06')
     }
 ];
 
@@ -171,12 +177,14 @@ export async function getLetterboxdSections(): Promise<{
                 const filmYear = extractTag(item, 'letterboxd:filmYear');
                 const memberRatingStr = extractTag(item, 'letterboxd:memberRating');
                 const watchedDate = extractTag(item, 'letterboxd:watchedDate');
+                const pubDate = extractTag(item, 'pubDate');
                 const description = extractTag(item, 'description');
 
                 if (!filmTitle || !link) continue;
 
                 const numericRating = parseFloat(memberRatingStr) || 0;
                 const posterMatch = description.match(/<img[^>]+src="([^"]+)"/i);
+                const sortTimestamp = Date.parse(watchedDate || pubDate) || 0;
 
                 rssFilms.push({
                     title: decodeHtmlEntities(filmTitle),
@@ -185,7 +193,8 @@ export async function getLetterboxdSections(): Promise<{
                     numericRating,
                     link,
                     poster: posterMatch ? posterMatch[1] : null,
-                    watchedDate
+                    watchedDate,
+                    sortTimestamp
                 });
             }
         }
@@ -205,16 +214,17 @@ export async function getLetterboxdSections(): Promise<{
                 numericRating: rssMatch?.numericRating || 5.0,
                 link: fav.link,
                 poster,
-                watchedDate: rssMatch?.watchedDate || ''
+                watchedDate: rssMatch?.watchedDate || '',
+                sortTimestamp: rssMatch?.sortTimestamp || 0
             };
         })
     );
 
-    // 2. Fav Recents: 5 highest-rated (>= 4.0) recent watches from RSS, excluding the 5 favorites
+    // 2. Fav Recents: 5 highest-rated (>= 4.0) recent watches from RSS, sorted by watched/pub date desc
     const favTitleSet = new Set(FAVORITE_MOVIES.map((f) => f.title.toLowerCase()));
     const seenLinks = new Set<string>();
     const favRecents = [...rssFilms]
-        .sort((a, b) => (b.watchedDate || '').localeCompare(a.watchedDate || ''))
+        .sort((a, b) => b.sortTimestamp - a.sortTimestamp)
         .filter((film) => {
             if (film.numericRating < 4.0) return false;
             if (favTitleSet.has(film.title.toLowerCase())) return false;
