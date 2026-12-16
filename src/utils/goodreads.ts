@@ -39,6 +39,12 @@ const FAVORITE_BOOKS: BookCardItem[] = [
         author: 'Upamanyu Chatterjee',
         url: 'https://www.goodreads.com/book/show/1223743',
         cover: '/covers/english-august.jpg'
+    },
+    {
+        title: "If on a winter's night a traveler",
+        author: 'Italo Calvino',
+        url: 'https://www.goodreads.com/book/show/374233',
+        cover: '/covers/if-on-a-winters-night-a-traveler.jpg'
     }
 ];
 
@@ -76,7 +82,7 @@ export async function getBooksWithCovers(): Promise<BookCardItem[]> {
                         url: bookId ? `https://www.goodreads.com/book/show/${bookId}` : link,
                         cover
                     });
-                    if (parsed.length >= 5) break;
+                    if (parsed.length >= 6) break;
                 }
 
                 if (parsed.length > 0) return parsed;

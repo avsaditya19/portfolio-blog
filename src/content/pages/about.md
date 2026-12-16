@@ -42,6 +42,7 @@ Books on my shelf ([Goodreads Profile](https://www.goodreads.com/user/show/91451
 - **Mother Mary Comes to Me** — Arundhati Roy
 - **The Great Gatsby** — F. Scott Fitzgerald
 - **English, August** — Upamanyu Chatterjee
+- **If on a winter's night a traveler** — Italo Calvino
 
 ## Favorite Cities
 
