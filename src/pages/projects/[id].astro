@@ -35,19 +35,22 @@ const { Content } = await render(project);
     pageType={seo?.pageType ?? 'article'}
     showHeader={false}
 >
-    <article class="mb-16 sm:mb-24">
-        <header class="mb-8">
-            <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>
+    <article class="mb-14">
+        <header class="border-main mb-8 border-b pb-5">
+            <h1 class="text-main text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">{title}</h1>
+            {description && <p class="text-secondary mt-2 text-sm">{description}</p>}
         </header>
-        <div class="prose sm:prose-lg max-w-none">
+        <div class="prose max-w-none">
             <Content />
         </div>
     </article>
     {(prevProject || nextProject) && (
-        <div class="my-16 sm:my-24">
-            <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">View Next</h2>
-            {nextProject && <ProjectPreview project={nextProject} class="mb-10 sm:mb-12" headingLevel="h3" />}
-            {prevProject && <ProjectPreview project={prevProject} class="mb-10 sm:mb-12" headingLevel="h3" />}
-        </div>
+        <section class="my-12">
+            <div class="border-main mb-3 border-b pb-2.5">
+                <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">More Projects</h2>
+            </div>
+            {nextProject && <ProjectPreview project={nextProject} headingLevel="h3" />}
+            {prevProject && <ProjectPreview project={prevProject} headingLevel="h3" />}
+        </section>
     )}
 </BaseLayout>

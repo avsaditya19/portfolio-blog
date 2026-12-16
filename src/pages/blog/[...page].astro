@@ -4,7 +4,6 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 import MediumPostPreview from '../../components/MediumPostPreview.astro';
 import Pagination from '../../components/Pagination.astro';
 import PostPreview from '../../components/PostPreview.astro';
-import Subscribe from '../../components/Subscribe.astro';
 import siteConfig from '../../data/site-config';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { sortItemsByDateDesc } from '../../utils/data-utils';
@@ -23,18 +22,42 @@ const mediumPosts = page.currentPage === 1 ? await getMediumPosts() : [];
 ---
 
 <BaseLayout title="Writing" description="Notes, essays, and Medium articles by Aditya." showHeader={false}>
-    <h1 class="mb-12 font-serif text-2xl leading-tight italic sm:mb-16 sm:text-4xl">Writing</h1>
-    {blog.map((post) => (
-        <PostPreview post={post} class="mb-10 sm:mb-12" />
-    ))}
+    <div class="border-main mb-8 border-b pb-4">
+        <h1 class="text-main text-2xl font-semibold tracking-tight sm:text-3xl">Writing</h1>
+        <p class="text-secondary mt-1.5 text-sm">Notes here and essays on Medium.</p>
+    </div>
     {mediumPosts.length > 0 && (
-        <div class="border-main/40 mt-14 border-t border-dashed pt-12">
-            <h2 class="mb-10 font-serif text-xl italic sm:text-2xl">On Medium</h2>
-            {mediumPosts.map((post) => (
-                <MediumPostPreview post={post} class="mb-10 sm:mb-12" headingLevel="h3" />
+        <section class="mb-10">
+            <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
+                <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Medium</h2>
+                <a
+                    href="https://medium.com/@avsaditya19"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-muted hover:text-accent font-mono text-xs transition-colors"
+                >
+                    @avsaditya19 &#8599;
+                </a>
+            </div>
+            <div class="flex flex-col">
+                {mediumPosts.map((post) => (
+                    <MediumPostPreview post={post} headingLevel="h3" />
+                ))}
+            </div>
+        </section>
+    )}
+    <section>
+        <div class="border-main mb-3 flex items-baseline justify-between border-b pb-2.5">
+            <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Notes</h2>
+            <a href="/tags" class="text-muted hover:text-accent font-mono text-xs transition-colors">
+                Tags &rarr;
+            </a>
+        </div>
+        <div class="flex flex-col">
+            {blog.map((post) => (
+                <PostPreview post={post} headingLevel="h3" />
             ))}
         </div>
-    )}
-    <Pagination page={page} class="my-16 sm:my-24" />
-    <Subscribe class="my-16 sm:my-24" />
+    </section>
+    <Pagination page={page} class="my-12" />
 </BaseLayout>

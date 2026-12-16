@@ -20,11 +20,11 @@ const { Content } = await render(page);
 ---
 
 <BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image} pageType={seo?.pageType} showHeader={false}>
-    <article class="mb-16 sm:mb-24">
-        <header class="mb-8">
-            <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>
+    <article class="mb-14">
+        <header class="border-main mb-8 border-b pb-4">
+            <h1 class="text-main text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">{title}</h1>
         </header>
-        <div class="prose sm:prose-lg max-w-none">
+        <div class="prose max-w-none">
             <Content />
         </div>
     </article>

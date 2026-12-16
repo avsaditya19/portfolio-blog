@@ -4,7 +4,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import PostPreview from '../../components/PostPreview.astro';
-import Subscribe from '../../components/Subscribe.astro';
 import { sortItemsByDateDesc } from '../../utils/data-utils';
 import { slugify } from '../../utils/common-utils';
 
@@ -26,53 +25,49 @@ type Props = { post: CollectionEntry<'blog'>; prevPost: CollectionEntry<'blog'>;
 const { post, prevPost, nextPost } = Astro.props;
 const { title, publishDate, updatedDate, excerpt, tags = [], seo } = post.data;
 const { Content } = await render(post);
-
-// Use the configured `site` to generate an absolute URL
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <BaseLayout title={seo?.title ?? title} description={seo?.description ?? excerpt} image={seo?.image} pageType={seo?.pageType ?? 'article'} showHeader={false}>
-    <article class="mb-16 sm:mb-24">
-        <header class="mb-8">
-            <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>
-            <div class="mt-4 text-sm">
+    <article class="mb-14">
+        <header class="border-main mb-8 border-b pb-5">
+            <h1 class="text-main text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">{title}</h1>
+            <div class="text-muted mt-3 font-mono text-xs">
                 <FormattedDate date={publishDate} />
                 {updatedDate && (
-                    <>
-                        {' '}
-                        <span>
-                            (Updated on <FormattedDate date={updatedDate} />)
-                        </span>
-                    </>
+                    <span>
+                        {' '}· Updated <FormattedDate date={updatedDate} />
+                    </span>
                 )}
             </div>
         </header>
-        <div class="prose sm:prose-lg max-w-none">
+        <div class="prose max-w-none">
             <Content />
         </div>
-        <div class="mt-8 flex flex-wrap items-center justify-between gap-6 text-sm sm:mt-12 sm:text-base">
+        <div class="border-main mt-10 flex flex-wrap items-center justify-between gap-4 border-t pt-5">
             {tags.length > 0 && (
-                <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
                     {tags.map((tag) => (
-                        <a class="text-main hover:underline" href={`/tags/${slugify(tag)}`}>
+                        <a class="text-muted hover:text-accent transition-colors" href={`/tags/${slugify(tag)}`}>
                             #{tag}
                         </a>
                     ))}
                 </div>
             )}
             <Button class="copy-url-button" aria-label="Copy link" data-url={shareUrl} data-tooltip-default="Copy link" data-tooltip-success="Copied">
-                Share
+                Copy link
             </Button>
         </div>
     </article>
     {(prevPost || nextPost) && (
-        <div class="my-16 sm:my-24">
-            <h2 class="mb-12 font-serif text-xl italic sm:mb-16 sm:text-2xl">Read Next</h2>
-            {nextPost && <PostPreview post={nextPost} class="mb-10 sm:mb-12" headingLevel="h3" />}
-            {prevPost && <PostPreview post={prevPost} class="mb-10 sm:mb-12" headingLevel="h3" />}
-        </div>
+        <section class="my-12">
+            <div class="border-main mb-3 border-b pb-2.5">
+                <h2 class="text-muted font-mono text-xs font-medium tracking-widest uppercase">Read Next</h2>
+            </div>
+            {nextPost && <PostPreview post={nextPost} headingLevel="h3" />}
+            {prevPost && <PostPreview post={prevPost} headingLevel="h3" />}
+        </section>
     )}
-    <Subscribe class="my-16 sm:my-24" />
 </BaseLayout>
 
 <script>
@@ -83,13 +78,10 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
         });
 
         async function copyUrl(button: HTMLButtonElement) {
-            let url = button.getAttribute('data-url') || '';
-            let label = button.innerText;
-
+            const url = button.getAttribute('data-url') || '';
+            const label = button.innerText;
             await navigator.clipboard.writeText(url);
-
             button.innerText = 'Copied';
-
             setTimeout(() => {
                 button.innerText = label;
             }, 2500);

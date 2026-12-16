@@ -1,37 +1,46 @@
 ---
 import { marked } from 'marked';
+import siteConfig from '../data/site-config';
 import type { Hero as HeroProps } from '../types';
-import Button from './Button.astro';
-import CustomImage from './CustomImage.astro';
 
 type Props = HeroProps;
 
-const { title, image, text, actions } = Astro.props;
+const { title, text, actions } = Astro.props;
+const socialLinks = siteConfig.socialLinks ?? [];
 ---
 
-{(title || image?.src || text || (actions && actions.length > 0)) && (
-    <section class="mb-16 flex w-full flex-col gap-8 sm:mb-24">
-        {title && <h1 class="font-serif text-3xl leading-tight font-medium sm:text-5xl sm:leading-tight">{title}</h1>}
-        {image?.src && (
-            <figure>
-                <CustomImage
-                    class="w-full"
-                    {...image}
-                    widths={[480, 640, 768, 1024, 1536]}
-                    sizes="(min-width: 832px) 768px, calc(100vw - 32px)"
-                    fetchpriority="high"
-                    loading="eager"
-                />
-                {image.caption && <figcaption class="mt-1.5 text-xs sm:text-sm">{image.caption}</figcaption>}
-            </figure>
+{(title || text || socialLinks.length > 0) && (
+    <section class="mb-12 sm:mb-14">
+        {title && (
+            <h1 class="text-main mb-2 text-2xl font-semibold tracking-tight sm:text-[1.85rem]">
+                {title}
+            </h1>
         )}
-        {text && <div class="prose sm:prose-lg max-w-none" set:html={marked.parse(text)} />}
-        {actions && actions.length > 0 && (
-            <div class="flex flex-wrap gap-4">
-                {actions.map((action) => (
-                    <Button href={action.href}>{action.text}</Button>
-                ))}
-            </div>
+        {text && (
+            <div
+                class="text-secondary mb-6 max-w-[58ch] text-[15px] leading-relaxed [&>p]:m-0"
+                set:html={marked.parse(text)}
+            />
         )}
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {socialLinks.map((link) => (
+                <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-secondary hover:text-accent hover:border-accent border-b border-transparent pb-0.5 text-sm transition-colors"
+                >
+                    {link.text}
+                </a>
+            ))}
+            {actions?.map((action) => (
+                <a
+                    href={action.href}
+                    class="text-secondary hover:text-accent hover:border-accent border-b border-transparent pb-0.5 text-sm transition-colors"
+                >
+                    {action.text}
+                </a>
+            ))}
+        </div>
     </section>
 )}

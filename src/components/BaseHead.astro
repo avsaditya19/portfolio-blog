@@ -1,6 +1,5 @@
 ---
 import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import newsreaderWoff2 from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
 import siteConfig from '../data/site-config';
 import type { ImageInput } from '../types';
@@ -14,8 +13,8 @@ export type Props = {
     pageType?: 'website' | 'article';
 };
 
-const { description = '', pageType = 'website' } = Astro.props;
-const title = [Astro.props.title, siteConfig.title].filter(Boolean).join(' | ');
+const { description = siteConfig.description, pageType = 'website' } = Astro.props;
+const title = [Astro.props.title, siteConfig.title].filter(Boolean).join(' · ');
 const image = Astro.props.image ?? siteConfig.image;
 let resolvedImage: { src: string; alt?: string } | undefined;
 if (image?.src) {
@@ -39,16 +38,9 @@ if (image?.src) {
     }
 }
 
-/**
- * Canonical URL uses the configured `site`.
- * Query parameters are removed because the theme does not generate
- * query-specific content and inbound parameters are typically for tracking.
- * Trailing slashes follow the user's Astro configuration.
- */
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
-<!-- High Priority Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{title}</title>
@@ -56,9 +48,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 <!-- Fonts -->
 <link rel="preload" as="font" type="font/woff2" href={interWoff2} crossorigin="anonymous" />
-<link rel="preload" as="font" type="font/woff2" href={newsreaderWoff2} crossorigin="anonymous" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
 
-<!-- Low Priority Global Metadata -->
+<!-- Metadata -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="RSS" />
@@ -67,7 +61,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <link rel="canonical" href={canonicalURL} />
 <meta name="description" content={description} />
 
-<!-- Open Graph / Facebook -->
+<!-- Open Graph -->
 <meta property="og:type" content={pageType} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
