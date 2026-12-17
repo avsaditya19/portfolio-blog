@@ -46,7 +46,7 @@ export const cities: CityItem[] = [
 export const concerts: ConcertItem[] = [
     {
         event: 'Rock en Seine, Paris (2026)',
-        lineup: 'The Black Keys, Franz Ferdinand, Lorde, Deftones, Nick Cave & The Bad Seeds and Wet Leg'
+        lineup: 'The Black Keys, Franz Ferdinand, Lorde, Deftones, Nick Cave & The Bad Seeds, Wet Leg'
     },
     {
         event: 'Linkin Park (Bangalore, 2026) & Lollapalooza (Mumbai, 2026)',
@@ -61,19 +61,19 @@ export const concerts: ConcertItem[] = [
     },
     {
         event: 'Bandland (2023)',
-        lineup: 'Deep Purple, Goo Goo Dolls, Parikrama and Amyl and the Sniffers'
+        lineup: 'Deep Purple, Goo Goo Dolls, Parikrama, Amyl and the Sniffers'
     },
     {
         event: 'Lollapalooza (Mumbai, 2025)',
-        lineup: 'Green Day, Glass Animals and Cory Wong'
+        lineup: 'Green Day, Glass Animals, Cory Wong'
     },
     {
         event: 'Bandland (2024)',
-        lineup: 'Avenged Sevenfold and Extreme'
+        lineup: 'Avenged Sevenfold, Extreme'
     },
     {
         event: 'Mahindra Independence Rock Dirty 30 (Mumbai, 2024)',
-        lineup: 'Bloodywood, Girish and The Chronicles, Indus Creed, Motherjane, Skrat, Swarathma, Bhayanak Maut and Parvaaz'
+        lineup: 'Bloodywood, Girish and The Chronicles, Indus Creed, Motherjane, Skrat, Swarathma, Bhayanak Maut, Parvaaz'
     },
     {
         event: 'Def Leppard (Shillong, 2026)'
@@ -83,4 +83,4 @@ export const concerts: ConcertItem[] = [
     }
 ];
 
-export const interests: string[] = ['Music', 'Guitar', 'Movies', 'Tottenham Hotspur', 'Culture', 'Literature', 'Tech'];
+export const interests: string[] = ['Music', 'Guitar', 'Movies', 'Culture', 'Literature', 'Tech'];

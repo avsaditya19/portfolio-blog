@@ -2,12 +2,12 @@
 title: About
 seo:
   title: About Aditya
-  description: Software Engineer. Guitar, music, movies, Tottenham Hotspur, culture, tech and literature.
+  description: Software Engineer. Guitar, music, movies, culture, tech and literature.
 ---
 
 ## Aditya — Software Engineer
 
-I work as a Software Engineer. I live and travel for music, movies, culture and literature. Into guitar, music and tech. Support **Tottenham Hotspur** in football.
+I work as a Software Engineer. I live and travel for music, movies, culture and literature. Into guitar, music and tech.
 
 *Self-expression over anything else.*
 
@@ -54,14 +54,14 @@ Books on my shelf ([Goodreads Profile](https://www.goodreads.com/user/show/91451
 
 ## Favorite Live Concerts
 
-1. **Rock en Seine, Paris (2026)** — The Black Keys, Franz Ferdinand, Lorde, Deftones, Nick Cave & The Bad Seeds and Wet Leg
+1. **Rock en Seine, Paris (2026)** — The Black Keys, Franz Ferdinand, Lorde, Deftones, Nick Cave & The Bad Seeds, Wet Leg
 2. **Linkin Park (Bangalore, 2026) & Lollapalooza (Mumbai, 2026)** — with Yungblud
 3. **Slash (Bangalore, 2015) & Guns N' Roses (Mumbai, 2025 · Bangalore, 2026)**
 4. **Opeth (Bangalore, 2026) & NH7 Weekender (2019)** — with Kodaline
-5. **Bandland (2023)** — Deep Purple, Goo Goo Dolls, Parikrama and Amyl and the Sniffers
-6. **Lollapalooza (Mumbai, 2025)** — Green Day, Glass Animals and Cory Wong
-7. **Bandland (2024)** — Avenged Sevenfold and Extreme
-8. **Mahindra Independence Rock Dirty 30 (Mumbai, 2024)** — Bloodywood, Girish and The Chronicles, Indus Creed, Motherjane, Skrat, Swarathma, Bhayanak Maut and Parvaaz
+5. **Bandland (2023)** — Deep Purple, Goo Goo Dolls, Parikrama, Amyl and the Sniffers
+6. **Lollapalooza (Mumbai, 2025)** — Green Day, Glass Animals, Cory Wong
+7. **Bandland (2024)** — Avenged Sevenfold, Extreme
+8. **Mahindra Independence Rock Dirty 30 (Mumbai, 2024)** — Bloodywood, Girish and The Chronicles, Indus Creed, Motherjane, Skrat, Swarathma, Bhayanak Maut, Parvaaz
 9. **Def Leppard (Shillong, 2026)**
 10. **Steven Wilson (2025)**
 
