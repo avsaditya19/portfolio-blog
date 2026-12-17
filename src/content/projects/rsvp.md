@@ -18,6 +18,6 @@ Live at [rsvp.aditya19.dev](https://rsvp.aditya19.dev).
 
 ## Stack
 
-- **Backend**: F# + ASP.NET Core Minimal APIs (.NET 10), SignalR, SQLite
+- **Backend**: F# + ASP.NET Core Minimal APIs (.NET 11), SignalR, SQLite
 - **Frontend**: Vue 3, TypeScript, Vite
-- **Deployment**: Docker, Caddy (automatic HTTPS), OCI
+- **Deployment**: Docker, Cloudflare Tunnel, OCI

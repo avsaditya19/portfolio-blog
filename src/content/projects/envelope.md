@@ -19,6 +19,6 @@ Live at [envelope.aditya19.dev](https://envelope.aditya19.dev) · Source on [Git
 
 ## Stack
 
-- **Backend**: Express, Node 24 built-in `node:sqlite`
-- **Frontend**: React 19, TypeScript, Vite, Web Crypto API
+- **Backend**: F# + ASP.NET Core Minimal APIs (.NET 11), SQLite
+- **Frontend**: Vue 3, TypeScript, Vite, Web Crypto API
 - **Deployment**: Docker, Cloudflare Tunnel, OCI

@@ -1,6 +1,6 @@
 ---
 title: 'Directory (Giftly): Wishlists, Milestones & Recommendations'
-description: 'Social graph for gifting, milestones, spoiler-shielded wishlists, and personal recommendations built with F#, SQLite, and React.'
+description: 'Social graph for gifting, milestones, spoiler-shielded wishlists, and personal recommendations built with F#, SQLite, and Vue 3.'
 publishDate: '2026-12-17'
 isFeatured: true
 ---
@@ -19,6 +19,6 @@ Live at [directory.aditya19.dev](https://directory.aditya19.dev) · Source on [G
 
 ## Stack
 
-- **Backend**: F# + ASP.NET Core Minimal APIs (.NET 10), SQLite
-- **Frontend**: React, TypeScript, Vite
+- **Backend**: F# + ASP.NET Core Minimal APIs (.NET 11), SQLite
+- **Frontend**: Vue 3, TypeScript, Vite
 - **Deployment**: Docker, Cloudflare Tunnel, OCI
